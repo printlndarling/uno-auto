@@ -25,10 +25,11 @@ uno-auto/
 ├── phase1/                 # 共享旧包（仍被 20 个文件导入，详见 legacy/README.md）
 ├── track_a/                # 共享旧包（仍被 22 个文件导入，详见 legacy/README.md）
 ├── track_a_v2/             # 共享旧包（仍被 7 个文件导入，详见 legacy/README.md）
-├── runs/                   # 仅保留 6 个现役推理权重及少量阶段历史记录
-├── tools/                  # 采集、标注、评测与阴影模式脚本
+├── runs/                   # 仅保留 6 个现役推理权重及剩余阶段历史记录
+├── tools/                  # 采集、标注、评测与阴影模式脚本（已清理 7 个一次性 phase 脚本）
 ├── scripts/                # 环境检查、模型下载、服务启动与评测脚本
 ├── tests/                  # pytest 单元与回归测试
+├── PROJECT_SPEC.md         # 历史阶段规范基线（当前仍保留在根目录）
 └── pyproject.toml          # 工程元信息、依赖分组及 pytest/ruff 配置
 ```
 
