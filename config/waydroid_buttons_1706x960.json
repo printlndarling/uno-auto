@@ -1,0 +1,211 @@
+{
+  "schema_version": "phase2_waydroid_buttons_v1",
+  "canvas": {
+    "width": 1706,
+    "height": 960,
+    "coord_space": "normalized_0_1000",
+    "mapping": "pixel = round(norm / 1000 * (dim - 1)); norm = round(pixel / (dim - 1) * 1000)"
+  },
+  "CHALLENGE_POLICY": "DO_NOT_CHALLENGE",
+  "CHALLENGE_POLICY_NOTE": "Legacy CHALLENGE_POLICY=DO_NOT_CHALLENGE preserved for old tests/calibration; Phase 13 runtime conservative EV challenge decision is enabled by CHALLENGE_CALL_ENABLED=true + CHALLENGE_DECISION_MODE=CONSERVATIVE_EV. Only challenge when a real challenge_prompt is shown with parsed target/color, >=4 opponent cards, no high-confidence lack-color evidence, conservative p>=0.42 and EV better than accept +4; otherwise safely accept.",
+  "buttons": {
+    "draw_pile": {
+      "x_norm": 235,
+      "y_norm": 229,
+      "verified": true,
+      "note": "Centre of upper-left UNO draw deck face measured on clean normal frame uno_duo_g11.png.",
+      "verified_by": "user_real_device_shadow_20261219_160018"
+    },
+    "uno_btn": {
+      "x_norm": 900,
+      "y_norm": 795,
+      "verified": true,
+      "note": "FIXED real-device coordinate (900,795) for UNO button, confirmed by user 2026-12-19.",
+      "verified_by": "user_real_device_shadow_20261219_160018"
+    },
+    "color_R": {
+      "x_norm": 500,
+      "y_norm": 628,
+      "verified": true,
+      "note": "Red cube (bottom sector) of 4-colour selector wheel; measured on cap_000312_f00.png.",
+      "verified_by": "user_real_device_shadow_20261219_160018"
+    },
+    "color_B": {
+      "x_norm": 442,
+      "y_norm": 526,
+      "verified": true,
+      "note": "Blue cube (left sector) of 4-colour selector wheel; measured on cap_000312_f00.png.",
+      "verified_by": "user_real_device_shadow_20261219_160018"
+    },
+    "color_G": {
+      "x_norm": 500,
+      "y_norm": 438,
+      "verified": true,
+      "note": "Green cube (top sector) of 4-colour selector wheel; measured on cap_000312_f00.png.",
+      "verified_by": "user_real_device_shadow_20261219_160018"
+    },
+    "color_Y": {
+      "x_norm": 558,
+      "y_norm": 527,
+      "verified": true,
+      "note": "Yellow cube (right sector) of 4-colour selector wheel; measured on cap_000312_f00.png.",
+      "verified_by": "user_real_device_shadow_20261219_160018"
+    },
+    "color_cube_R": {
+      "x_norm": 500,
+      "y_norm": 600,
+      "verified": true,
+      "note": "Centered red face of 3D cube wild-colour selector (single cube, 213018 f144 timeout.png + 114618 replay 03:19); flat-wheel color_R unaffected.",
+      "verified_by": "phase8_hotfix_114618_cube_center_verification"
+    },
+    "color_cube_B": {
+      "x_norm": 431,
+      "y_norm": 474,
+      "verified": true,
+      "note": "Centered blue face of 3D cube wild-colour selector; flat-wheel color_B unaffected.",
+      "verified_by": "phase8_hotfix_114618_cube_center_verification"
+    },
+    "color_cube_G": {
+      "x_norm": 494,
+      "y_norm": 370,
+      "verified": true,
+      "note": "Centered green face (y~355px) of 3D cube wild-colour selector, avoids low y420 seam/bottom edge; flat-wheel color_G unaffected.",
+      "verified_by": "phase8_hotfix_114618_cube_center_verification"
+    },
+    "color_cube_Y": {
+      "x_norm": 572,
+      "y_norm": 450,
+      "verified": true,
+      "note": "Centered yellow face of 3D cube wild-colour selector; flat-wheel color_Y unaffected.",
+      "verified_by": "phase8_hotfix_114618_cube_center_verification"
+    },
+    "plus4_challenge_btn": {
+      "x_norm": 627,
+      "y_norm": 721,
+      "verified": true,
+      "policy": "CONSERVATIVE_EV_CHALLENGE_CALL",
+      "note": "Right button '质疑!' (challenge) of +4/challenge prompt popup; pixel-measured on real m003 f891 runs/agent_auto_20261220_151229/frame_000891_rec.png bbox (939,655,259,73) center px (1068.5,691.5) -> norm (627,721); crosshair visually confirmed in runs/phase13_hotfix_151229/challenge_button_preview.png. Executor only allows CHALLENGE_CALL when CHALLENGE_CALL_ENABLED and CONSERVATIVE_EV policy selects it.",
+      "verified_by": "phase13_challenge_button_preview_20261220",
+      "source_screenshot": "runs/agent_auto_20261220_151229/frame_000891_rec.png",
+      "preview_image": "runs/phase13_hotfix_151229/challenge_button_preview.png"
+    },
+    "plus4_decline_btn": {
+      "x_norm": 374,
+      "y_norm": 719,
+      "verified": true,
+      "note": "Left button '接受加牌' (decline/accept draw) of +4/challenge popup, measured on uno_duo_g42.png; auto-recommended under CHALLENGE_POLICY=DO_NOT_CHALLENGE.",
+      "verified_by": "user_real_device_shadow_20261219_160018"
+    },
+    "draw_result_keep_btn": {
+      "x_norm": 435,
+      "y_norm": 651,
+      "verified": true,
+      "note": "Left button '保留' of draw_result popup, measured on uno_duo_g10.png.",
+      "verified_by": "user_real_device_shadow_20261219_160018"
+    },
+    "draw_result_play_btn": {
+      "x_norm": 570,
+      "y_norm": 650,
+      "verified": true,
+      "note": "Right button '打出' of draw_result popup, measured on uno_duo_g10.png.",
+      "verified_by": "user_real_device_shadow_20261219_160018"
+    },
+    "plus2_penalty_pos": {
+      "x_norm": 500,
+      "y_norm": 605,
+      "verified": false,
+      "note": "Deprecated/unused: real-device rule confirmed — when attacked by +2 with no stackable +2 the App auto-penalizes; NEVER tap draw pile or this position. Kept only for schema/calibration backwards compatibility.",
+      "deprecated": true,
+      "used_by_executor": false
+    },
+    "lobby_start_btn": {
+      "x_norm": 500,
+      "y_norm": 914,
+      "verified": true,
+      "label_visible": "开始",
+      "source_screenshot": "data/screenshots/ui/uno_duo_u02_lobby_classic_duo.png",
+      "note": "Green '开始' button in classic duo room with bottom-right '匹配消耗: 30金币'; measured component center px (853,876) on real 1706x960 screenshot u02. Gated by 3 consecutive multi-feature legal 2v2 room validations.",
+      "verified_by": "phase6_real_screenshot_calibration_20261220"
+    },
+    "leaderboard_continue_btn": {
+      "x_norm": 322,
+      "y_norm": 921,
+      "verified": true,
+      "label_visible": "再来一局",
+      "source_screenshot": "data/screenshots/ui/uno_duo_u09_result_duo_stable.png",
+      "note": "Green left button '再来一局' (continue/rematch) on real victory leaderboard; measured component center px (549.5,883) on u09. Only tapped after 3 consecutive confirmed leaderboard frames and when auto-continue/auto-queue enabled and under max-games.",
+      "verified_by": "phase6_real_screenshot_calibration_20261220"
+    },
+    "settlement_skip_btn": {
+      "x_norm": 500,
+      "y_norm": 914,
+      "verified": true,
+      "label_visible": "点击跳过",
+      "source_screenshot": "runs/agent_auto_20261220_135006/matches/match_002/frame_result.png",
+      "note": "Bottom-center '点击跳过' text on real 4-person LOSS settlement card page; measured text bbox x776-931 y859-895 center px (853.5,877) on 1706x960. Only tapped after >=2 consecutive confirmed card-page frames with visible skip text, 2.5s cooldown, max 3 clicks; independent from continue_clicks and never enters LEAVING_LEADERBOARD.",
+      "verified_by": "phase11_settlement_card_skip_20261220"
+    }
+  },
+  "calibration": {
+    "method": "pixel-measured from clean raw real 1706x960 screenshots; all 4 per-state preview button coordinates formally confirmed on real device by user (2026-12-19 shadow run)",
+    "sources": {
+      "normal": "data/screenshots/game/uno_duo_g11.png",
+      "challenge_prompt": "data/screenshots/game/uno_duo_g42.png",
+      "color_select": "data/captures_track_a_v1/frames/r20261218_04/cap_000312_f00.png",
+      "draw_result": "data/screenshots/game/uno_duo_g10.png",
+      "lobby_room": "data/screenshots/ui/uno_duo_u02_lobby_classic_duo.png",
+      "result_leaderboard": "data/screenshots/ui/uno_duo_u09_result_duo_stable.png"
+    },
+    "verified_all": true,
+    "verified_scope": "all 10 active buttons across normal/challenge_prompt/color_select/draw_result; plus2_penalty_pos deprecated/unused (auto-penalty, never tapped)",
+    "verified_at": "2026-12-19",
+    "phase6": {
+      "lobby_start_btn": {
+        "pixel_center": [
+          853,
+          876
+        ],
+        "norm": [
+          500,
+          914
+        ],
+        "screenshot": "data/screenshots/ui/uno_duo_u02_lobby_classic_duo.png",
+        "verified": true
+      },
+      "leaderboard_continue_btn": {
+        "pixel_center": [
+          549.5,
+          883
+        ],
+        "norm": [
+          322,
+          921
+        ],
+        "screenshot": "data/screenshots/ui/uno_duo_u09_result_duo_stable.png",
+        "visible_label": "再来一局",
+        "verified": true
+      },
+      "note": "Only real victory leaderboard screenshot exists; no loss/draw/coin-insufficient popup template, so detector returns UNKNOWN/null for those and never guesses coordinates."
+    },
+    "phase13": {
+      "challenge_button": {
+        "button": "plus4_challenge_btn",
+        "pixel_center": [
+          1068.5,
+          691.5
+        ],
+        "norm": [
+          627,
+          721
+        ],
+        "screenshot": "runs/agent_auto_20261220_151229/frame_000891_rec.png",
+        "preview_image": "runs/phase13_hotfix_151229/challenge_button_preview.png",
+        "visible_label": "质疑!",
+        "verified": true,
+        "note": "bbox (939,655,259,73) green component center; crosshair visually verified."
+      }
+    }
+  },
+  "CHALLENGE_CALL_ENABLED": true,
+  "CHALLENGE_DECISION_MODE": "CONSERVATIVE_EV"
+}

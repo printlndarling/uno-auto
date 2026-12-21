@@ -1,0 +1,32 @@
+# Local environments and caches
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+*.egg-info/
+
+# Large models / vendor / build artifacts
+models/
+llama.cpp/
+build/
+logs/
+tools/downloads/
+tools/cuda-13.5.0/
+tools/staging/
+tools/cuda-test/test
+
+# Large captured datasets (keep annotations and small templates)
+data/overlays/
+data/captures_track_a_v1/
+data/screenshots/
+
+# Runtime logs and artifacts: keep only Markdown reports
+runs/**
+!runs/**/
+!runs/**/*.md
+
+# OS / editor
+.DS_Store
+*.swp

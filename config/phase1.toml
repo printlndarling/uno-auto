@@ -1,0 +1,72 @@
+# UNO Auto — Phase 1 (offline vision/speed validation) configuration
+# Architecture frozen by PROJECT_SPEC.md v1.50. Phase 1 performs NO clicking,
+# NO state machine and NO auto-play. It only reads screenshots, calls the local
+# llama-server over HTTP, parses the action protocol and reports accuracy/speed.
+
+[server]
+base_url = "http://127.0.0.1:8080"
+model = "qwen3-vl-4b-instruct-q4_k_m"
+request_timeout_s = 180
+health_timeout_s = 5
+
+[inference]
+# temperature = 0 is mandatory for the frozen protocol.
+temperature = 0.0
+# Start at 32; raise to 48 only when UPC truncation is observed.
+max_tokens = 32
+# Optional extra cap; Qwen3-VL-Instruct must not emit thinking text.
+top_p = 1.0
+seed = -1
+# Disable llama-server cross-request prompt cache so each timed request really
+# re-encodes the image and prompt (a new screenshot cannot reuse image KV anyway).
+cache_prompt = false
+# The instruction text is prepended to the image in the user message.
+user_instruction = "请分析这张安卓 UNO 游戏截图，并严格按系统提示只输出一个动作。"
+
+[game]
+# "solo" (4-player free-for-all) or "duo" (2v2 team mode); selects prompt section 9.
+# The real Waydroid captures (uno_duo_*.png) are from the "经典 双人" 2v2 mode
+# (teammate hand visible at top), so the default here is "duo".
+mode = "duo"
+# The bottom-hand hard fence, normalized to the cropped canvas (x0,y0,x1,y1).
+# Any P/UP/PC/UPC coordinate outside it is downgraded to N by the parser.
+# Calibrate in phase 2; phase 1 uses a conservative upper bound.
+fence_enabled = true
+fence = [0.0, 0.55, 1.0, 1.0]
+
+[image]
+# Long-edge targets. "original" means no resize.
+variants = ["original", "1024", "960"]
+resample = "lanczos"
+# Aspect ratio is always preserved; stretching is forbidden by the spec.
+allow_upscale = false
+# 0 = no padding. If >0, pad proportionally with neutral gray to a multiple of N.
+pad_to_multiple = 0
+encode_format = "png"
+
+[protocol]
+# max_tokens values to compare (spec: 32 start, 48 when truncated).
+max_tokens_variants = [32, 48]
+
+[paths]
+screenshots = "data/screenshots/game"
+raw_screenshots = "data/screenshots/raw"
+annotations = "data/annotations/annotations.jsonl"
+runs = "runs"
+reports = "reports"
+overlays = "data/overlays"
+
+[benchmark]
+# Target thresholds from PROJECT_SPEC.md §7.4 (phase 1).
+latency_p95_budget_ms = 2500
+# A "warmup" request (one per server/config start) is mandatory before timing.
+warmup = true
+# Additional latency-only repetitions per image. These are NOT counted as
+# recognition samples (spec forbids reusing one image as extra accuracy data).
+extra_latency_repeats = 0
+
+[probe]
+# Optional diagnostic state reading used ONLY for §7.4 "牌面拆解识别率"
+# (top card / effective color / countdown). Never used for action decisions.
+enabled = false
+max_tokens = 192
