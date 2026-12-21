@@ -1,6 +1,0 @@
-cuda_nvcc/linux-x86_64/cuda_nvcc-linux-x86_64-13.5.37-archive.tar.xz
-cuda_cudart/linux-x86_64/cuda_cudart-linux-x86_64-13.5.37-archive.tar.xz
-cuda_crt/linux-x86_64/cuda_crt-linux-x86_64-13.5.37-archive.tar.xz
-cccl/linux-x86_64/cccl-linux-x86_64-13.3.5.0.6-archive.tar.xz
-libcublas/linux-x86_64/libcublas-linux-x86_64-13.10.0.20-archive.tar.xz
-libnvjitlink/linux-x86_64/libnvjitlink-linux-x86_64-13.5.37-archive.tar.xz
