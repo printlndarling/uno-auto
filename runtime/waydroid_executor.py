@@ -40,7 +40,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Optional
 
-from runtime.waydroid_capture import ADB_BIN, DEFAULT_SERIAL
+from runtime.waydroid_capture import ADB_BIN, DEFAULT_SERIAL, resolve_serial
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_CONFIG = ROOT / "config/waydroid_buttons_1706x960.json"
@@ -97,7 +97,7 @@ class _BlockedExecution(Exception):
 
 @dataclass(frozen=True)
 class ExecutorConfig:
-    serial: str = DEFAULT_SERIAL
+    serial: str | None = DEFAULT_SERIAL
     config_path: str | Path = DEFAULT_CONFIG
     # Two-step play + auto-float timing defaults.
     select_confirm_delay_ms: float = 180.0
@@ -218,7 +218,7 @@ def load_button_config(path: str | Path = DEFAULT_CONFIG) -> dict:
 class AdbTapSender:
     """Thin ADB tap sender locked behind allow_taps (never used in dry-run)."""
 
-    def __init__(self, serial: str = DEFAULT_SERIAL, *, adb_bin: str = ADB_BIN,
+    def __init__(self, serial: str | None = DEFAULT_SERIAL, *, adb_bin: str = ADB_BIN,
                  allow_taps: bool = True, runner: Callable[..., Any] = subprocess.run) -> None:
         self.serial = serial
         self.adb_bin = adb_bin
@@ -226,7 +226,8 @@ class AdbTapSender:
         self.runner = runner
 
     def command_for(self, x: int, y: int) -> list[str]:
-        return [self.adb_bin, "-s", self.serial, "shell", "input", "tap", str(int(x)), str(int(y))]
+        serial = resolve_serial(self.serial)
+        return [self.adb_bin, "-s", serial, "shell", "input", "tap", str(int(x)), str(int(y))]
 
     def tap(self, x: int, y: int) -> Any:
         if not self.allow_taps:

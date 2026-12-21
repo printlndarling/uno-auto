@@ -32,7 +32,7 @@ if str(ROOT) not in sys.path:
 import numpy as np
 from PIL import Image, ImageDraw
 
-from runtime.waydroid_capture import DEFAULT_SERIAL, capture_rgb, is_device_online
+from runtime.waydroid_capture import CaptureError, DEFAULT_SERIAL, capture_rgb, is_device_online, resolve_serial
 
 V2_TRAIN = ROOT / "runs/track_a_v2_train_20261218"
 V3_TRAIN = ROOT / "runs/track_a_v3_train_20261218/top_v3"
@@ -696,7 +696,8 @@ def build_predictor(top_crop_mode: str = "yolo", device: str | None = None,
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--serial", default=DEFAULT_SERIAL)
+    ap.add_argument("--serial", default=DEFAULT_SERIAL,
+                    help="ADB serial (default: WAYDROID_ADB_SERIAL / ANDROID_SERIAL env)")
     ap.add_argument("--capture-mode", choices=["raw", "png"], default="raw")
     ap.add_argument("--top-crop-mode", choices=["yolo", "seg", "fixed"], default="yolo")
     ap.add_argument("--interval-ms", type=int, default=50)
@@ -705,22 +706,27 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--device", default=None)
     ap.add_argument("--verbose", action="store_true", help="show full 8-line debug output instead of compact line")
     args = ap.parse_args(argv)
-    if not is_device_online(args.serial):
-        print(f"[shadow] device offline: {args.serial}")
+    try:
+        serial = resolve_serial(args.serial)
+    except CaptureError as exc:
+        print(f"[shadow] {exc}")
+        return 2
+    if not is_device_online(serial):
+        print(f"[shadow] device offline: {serial}")
         return 2
     predictor = build_predictor(args.top_crop_mode, args.device, enable_table_context=True)
 
     def _capture() -> np.ndarray:
-        return capture_rgb(args.serial, args.capture_mode)
+        return capture_rgb(serial, args.capture_mode)
 
-    print(f"[shadow] READ-ONLY observer started serial={args.serial} capture={args.capture_mode} top_crop={args.top_crop_mode} v3.1_hybrid=YES verbose={args.verbose}")
+    print(f"[shadow] READ-ONLY observer started serial={serial} capture={args.capture_mode} top_crop={args.top_crop_mode} v3.1_hybrid=YES verbose={args.verbose}")
     events = run_shadow(
         predictor=predictor,
         capture_fn=_capture,
         max_frames=args.max_frames,
         interval_s=args.interval_ms / 1000.0,
         save_log_dir=args.save_log,
-        serial=args.serial,
+        serial=serial,
         verbose=args.verbose,
     )
     print(f"[shadow] stopped after {len(events)} logged events; no device input was ever sent.")

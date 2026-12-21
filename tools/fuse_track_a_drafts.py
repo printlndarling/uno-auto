@@ -29,7 +29,6 @@ import datetime as _dt
 import hashlib
 import json
 import os
-import os
 import sys
 import threading
 import time
@@ -82,7 +81,7 @@ BASE_URL = os.environ.get("MAGPIE_BASE_URL", "http://127.0.0.1:3425").rstrip("/"
 MODEL = os.environ.get("MAGPIE_MODEL", "commandcode/deepseek/deepseek-v4.1-flash-fast")
 ENDPOINT = "/v1/responses"
 SESSION_ID = "uno-track-a-fuse-roi-20261218-v1"
-DEFAULT_API_KEY = "magpie"
+DEFAULT_API_KEY = os.environ.get("MAGPIE_API_KEY", "")
 
 # Historical pricing refs (budget/audit only; identical to preannotate script).
 OFFICIAL_IN_MISS_PER_TOK = 0.30 / 1_000_000
@@ -1284,7 +1283,7 @@ def write_report(run_dir: Path, summary: dict) -> None:
     L.append("## 5. 一键启动浏览器核对")
     L.append("")
     L.append("```bash")
-    L.append("cd /home/darling/projects/uno-auto")
+    L.append(f"cd {ROOT}")
     L.append("python3 tools/annotate_track_a.py --draft runs/m1_fused_draft_20261218/draft_fused_priority_v1.jsonl --no-auto-draft --port 8765")
     L.append("# 浏览器打开 http://127.0.0.1:8765 （优先队列按 rank 排序；核对确认时写入 --annotations 指定的 GT 文件，草稿本身不会自动写入）")
     L.append("```")
@@ -1304,13 +1303,15 @@ def write_report(run_dir: Path, summary: dict) -> None:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--run-dir", type=Path, default=RUN_DIR)
-    ap.add_argument("--api-key", default=os.environ.get("MAGPIE_API_KEY", DEFAULT_API_KEY),
-                    help="local Magpie key (default key supplied for this authorized run; never logged)")
+    ap.add_argument("--api-key", default=DEFAULT_API_KEY,
+                    help="gateway API key (defaults to MAGPIE_API_KEY env var; never logged)")
     ap.add_argument("--concurrency", type=int, default=4)
     ap.add_argument("--priority-target", type=int, default=240)
     ap.add_argument("--skip-roi-calls", action="store_true", help="reuse existing roi_requests.jsonl; do not call API")
     ap.add_argument("--roi-budget-usd", type=float, default=1.0)
     args = ap.parse_args(argv)
+    if not args.skip_roi_calls and not args.api_key:
+        raise SystemExit("--api-key or MAGPIE_API_KEY is required unless --skip-roi-calls is set")
 
     run_dir: Path = (args.run_dir if args.run_dir.is_absolute() else (ROOT / args.run_dir)).resolve()
     run_dir.mkdir(parents=True, exist_ok=True)

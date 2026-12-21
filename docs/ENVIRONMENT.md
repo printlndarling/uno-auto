@@ -19,7 +19,7 @@
 
 ## 2. 独立项目环境
 
-- 项目目录：`/home/darling/projects/uno-auto`（独立于系统 Python；未使用 `--system-site-packages`）。
+- 项目目录：`<repo-root>`（独立于系统 Python；未使用 `--system-site-packages`）。
 - 虚拟环境：`venv/`（`python3 -m venv venv`），pip 26.3.1。
 - 依赖：`pillow==13.0.0`、`numpy==2.5.5`、`requests==2.34.2`（及其传递依赖）。
 - 未删除、未修改用户已有文件；仅在项目目录内新建文件。

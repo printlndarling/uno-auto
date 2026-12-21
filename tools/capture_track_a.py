@@ -86,7 +86,9 @@ TAG_QUOTAS: dict[str, int] = {
     "N": 80,
 }
 TOTAL_TARGET_MIN = 500
-WAYDROID_ADB_SERIAL_DEFAULT = "192.168.240.112:5555"
+WAYDROID_ADB_SERIAL_DEFAULT = (
+    os.environ.get("WAYDROID_ADB_SERIAL") or os.environ.get("ANDROID_SERIAL") or None
+)
 WAYDROID_REMOTE_TMP = "/data/local/tmp/track_a_capture.png"
 
 
@@ -184,6 +186,8 @@ def adb_screen_size(serial: str, timeout: float = 5.0) -> str:
 
 def detect_waydroid_adb_serial(explicit: str | None = None) -> str | None:
     """Pick the adb device whose wm size is 1706x960 (never guesses another device)."""
+    if explicit is None:
+        explicit = os.environ.get("WAYDROID_ADB_SERIAL") or os.environ.get("ANDROID_SERIAL") or None
     devices = list_adb_devices()
     if explicit:
         if devices and explicit not in devices:
@@ -925,10 +929,10 @@ def build_parser() -> argparse.ArgumentParser:
     def add_common(p):
         p.add_argument("--out", default=str(DEFAULT_OUT_DIR), help="采集输出目录（默认 data/captures_track_a_v1）")
         p.add_argument("--backend", default="auto", choices=["auto", "adb", "waydroid"])
-        p.add_argument("--adb-serial", default=None, help="指定 adb 设备序列号（默认自动选 1706x960 设备）")
+        p.add_argument("--adb-serial", default=WAYDROID_ADB_SERIAL_DEFAULT, help="指定 adb 设备序列号（默认读 WAYDROID_ADB_SERIAL/ANDROID_SERIAL，否则自动选 1706x960 设备）")
 
     p_probe = sub.add_parser("probe", help="只读探查可用截屏通道（不保存帧）")
-    p_probe.add_argument("--adb-serial", default=None)
+    p_probe.add_argument("--adb-serial", default=WAYDROID_ADB_SERIAL_DEFAULT)
     p_probe.add_argument("--probe-runs", type=int, default=2)
     p_probe.add_argument("--json-out", default=None)
     p_probe.set_defaults(func=cmd_probe)

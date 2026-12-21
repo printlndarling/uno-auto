@@ -42,7 +42,7 @@ if str(ROOT) not in sys.path:
 
 import numpy as np
 
-from runtime.waydroid_capture import DEFAULT_SERIAL, capture_rgb, is_device_online
+from runtime.waydroid_capture import CaptureError, DEFAULT_SERIAL, capture_rgb, is_device_online, resolve_serial
 from runtime.match_lifecycle import (
     IN_MATCH,
     LEAVING_LEADERBOARD,
@@ -2087,7 +2087,8 @@ def build_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--mode", choices=MODES, default="dry-run",
                     help="dry-run (default, zero tap) | supervised | auto")
-    ap.add_argument("--serial", default=DEFAULT_SERIAL)
+    ap.add_argument("--serial", default=DEFAULT_SERIAL,
+                    help="ADB serial (default: WAYDROID_ADB_SERIAL / ANDROID_SERIAL env)")
     ap.add_argument("--capture-mode", choices=["raw", "png"], default="raw")
     ap.add_argument("--top-crop-mode", choices=["yolo", "seg", "fixed"], default="yolo")
     ap.add_argument("--device", default=None)
@@ -2128,17 +2129,22 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
-    if not is_device_online(args.serial):
-        print(f"[agent] device offline: {args.serial}")
+    try:
+        serial = resolve_serial(args.serial)
+    except CaptureError as exc:
+        print(f"[agent] {exc}")
+        return 2
+    if not is_device_online(serial):
+        print(f"[agent] device offline: {serial}")
         return 2
 
     from tools.shadow_mode_waydroid import build_predictor
     predictor = build_predictor(args.top_crop_mode, args.device, enable_table_context=True)
     cfg = build_executor_config(
-        args.mode, serial=args.serial, config_path=args.config,
+        args.mode, serial=serial, config_path=args.config,
     )
     def _capture() -> np.ndarray:
-        return capture_rgb(args.serial, args.capture_mode)
+        return capture_rgb(serial, args.capture_mode)
     executor = WaydroidExecutor(
         cfg,
         capture_fn=_capture,
@@ -2178,7 +2184,7 @@ def main(argv: list[str] | None = None) -> int:
         ) if x) or "off"
     )
     print(
-        f"[agent] mode={args.mode} serial={args.serial} capture={args.capture_mode} "
+        f"[agent] mode={args.mode} serial={serial} capture={args.capture_mode} "
         f"top_crop={args.top_crop_mode} out={out_dir} taps={'OFF (dry-run)' if args.mode == 'dry-run' else 'ON'} "
         f"lifecycle={life_txt} max_games={args.max_games} "
         f"post_match_delay_ms={args.post_match_delay_ms}"

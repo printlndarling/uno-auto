@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import io
 import json
+import os
 import shutil
 import statistics
 import struct
@@ -24,13 +25,36 @@ from typing import Any
 import numpy as np
 from PIL import Image
 
-DEFAULT_SERIAL = "192.168.240.112:5555"
+SERIAL_ENV_VARS = ("WAYDROID_ADB_SERIAL", "ANDROID_SERIAL")
+
+
+def _env_serial() -> str | None:
+    for name in SERIAL_ENV_VARS:
+        val = os.environ.get(name)
+        if val and val.strip():
+            return val.strip()
+    return None
+
+
+# Resolved lazily via resolve_serial() / overridable with --serial.
+DEFAULT_SERIAL: str | None = _env_serial()
 EXPECTED_W, EXPECTED_H = 1706, 960
 ADB_BIN = shutil.which("adb") or "/usr/bin/adb"
 
 
 class CaptureError(RuntimeError):
     pass
+
+
+def resolve_serial(serial: str | None = None) -> str:
+    """Return an explicit serial, WAYDROID_ADB_SERIAL/ANDROID_SERIAL, or raise."""
+    value = (serial or _env_serial() or "").strip()
+    if not value:
+        raise CaptureError(
+            "ADB device serial not configured; set WAYDROID_ADB_SERIAL "
+            "(or ANDROID_SERIAL) or pass --serial"
+        )
+    return value
 
 
 def _run_adb(args: list[str], serial: str | None = None, timeout: float = 10.0) -> bytes:
@@ -47,15 +71,16 @@ def _run_adb(args: list[str], serial: str | None = None, timeout: float = 10.0) 
     return proc.stdout
 
 
-def is_device_online(serial: str = DEFAULT_SERIAL, timeout: float = 5.0) -> bool:
+def is_device_online(serial: str | None = None, timeout: float = 5.0) -> bool:
     """Read-only ``adb devices -l`` online check."""
     try:
+        target = resolve_serial(serial)
         out = _run_adb(["devices", "-l"], serial=None, timeout=timeout).decode("utf-8", "replace")
     except Exception:
         return False
     for line in out.splitlines()[1:]:
         parts = line.split()
-        if len(parts) >= 2 and parts[0] == serial and parts[1] == "device":
+        if len(parts) >= 2 and parts[0] == target and parts[1] == "device":
             return True
     return False
 
@@ -93,19 +118,19 @@ def parse_png_bytes(data: bytes) -> np.ndarray:
         return np.asarray(im.convert("RGB"))
 
 
-def capture_raw(serial: str = DEFAULT_SERIAL, timeout: float = 10.0) -> np.ndarray:
+def capture_raw(serial: str | None = None, timeout: float = 10.0) -> np.ndarray:
     """Read-only uncompressed RAW capture (one exec-out screencap)."""
-    data = _run_adb(["exec-out", "screencap"], serial=serial, timeout=timeout)
+    data = _run_adb(["exec-out", "screencap"], serial=resolve_serial(serial), timeout=timeout)
     return parse_raw_screencap(data)
 
 
-def capture_png(serial: str = DEFAULT_SERIAL, timeout: float = 15.0) -> np.ndarray:
+def capture_png(serial: str | None = None, timeout: float = 15.0) -> np.ndarray:
     """Read-only PNG capture (exec-out screencap -p)."""
-    data = _run_adb(["exec-out", "screencap", "-p"], serial=serial, timeout=timeout)
+    data = _run_adb(["exec-out", "screencap", "-p"], serial=resolve_serial(serial), timeout=timeout)
     return parse_png_bytes(data)
 
 
-def capture_rgb(serial: str = DEFAULT_SERIAL, mode: str = "raw", timeout: float = 10.0) -> np.ndarray:
+def capture_rgb(serial: str | None = None, mode: str = "raw", timeout: float = 10.0) -> np.ndarray:
     if mode == "raw":
         return capture_raw(serial, timeout=timeout)
     if mode == "png":
@@ -114,14 +139,18 @@ def capture_rgb(serial: str = DEFAULT_SERIAL, mode: str = "raw", timeout: float 
 
 
 def benchmark_backend(
-    serial: str = DEFAULT_SERIAL,
+    serial: str | None = None,
     *,
     n_runs: int = 20,
     warmup: int = 2,
     preferred: str = "raw",
     timeout: float = 15.0,
 ) -> dict:
-    """Read-only benchmark: RAW RGBA vs PNG, plus 2-frame debounce + v3 compute."""
+    """Read-only benchmark: RAW RGBA vs PNG capture latency."""
+    try:
+        serial = resolve_serial(serial)
+    except CaptureError as exc:
+        return {"serial": serial, "device_online": False, "error": str(exc)}
     if not is_device_online(serial):
         return {"serial": serial, "device_online": False, "error": "device offline; no capture attempted"}
     env_info = {
@@ -193,7 +222,8 @@ def _stats(rows: list[float]) -> dict:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--serial", default=DEFAULT_SERIAL)
+    ap.add_argument("--serial", default=DEFAULT_SERIAL,
+                    help="ADB serial (default: WAYDROID_ADB_SERIAL / ANDROID_SERIAL env)")
     ap.add_argument("--benchmark", action="store_true")
     ap.add_argument("--runs", type=int, default=20)
     ap.add_argument("--warmup", type=int, default=2)
@@ -201,8 +231,13 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out", default=None)
     ap.add_argument("--preview", default=None)
     args = ap.parse_args(argv)
+    try:
+        serial = resolve_serial(args.serial)
+    except CaptureError as exc:
+        print(f"[capture] {exc}")
+        return 2
     if args.benchmark:
-        res = benchmark_backend(args.serial, n_runs=args.runs, warmup=args.warmup, preferred=args.mode)
+        res = benchmark_backend(serial, n_runs=args.runs, warmup=args.warmup, preferred=args.mode)
         txt = json.dumps(res, ensure_ascii=False, indent=2)
         print(txt)
         if args.out:
@@ -210,11 +245,11 @@ def main(argv: list[str] | None = None) -> int:
             p.parent.mkdir(parents=True, exist_ok=True)
             p.write_text(txt, encoding="utf-8")
         return 0 if res.get("device_online") else 2
-    if not is_device_online(args.serial):
-        print("device offline")
+    if not is_device_online(serial):
+        print(f"device offline: {serial}")
         return 2
     t0 = time.perf_counter()
-    arr = capture_rgb(args.serial, args.mode)
+    arr = capture_rgb(serial, args.mode)
     ms = (time.perf_counter() - t0) * 1000.0
     print(f"captured {arr.shape} mode={args.mode} in {ms:.1f} ms")
     if args.preview:

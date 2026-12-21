@@ -110,7 +110,8 @@ def benchmark_capture_and_v3(
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--serial", default=DEFAULT_SERIAL)
+    ap.add_argument("--serial", default=DEFAULT_SERIAL,
+                    help="ADB serial (default: WAYDROID_ADB_SERIAL / ANDROID_SERIAL env)")
     ap.add_argument("--runs", type=int, default=20)
     ap.add_argument("--warmup", type=int, default=2)
     ap.add_argument("--mode", choices=["raw", "png"], default="raw")

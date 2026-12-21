@@ -27,7 +27,7 @@ if str(ROOT) not in sys.path:
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-from runtime.waydroid_capture import ADB_BIN, DEFAULT_SERIAL, capture_rgb, is_device_online
+from runtime.waydroid_capture import ADB_BIN, CaptureError as SerialError, DEFAULT_SERIAL, capture_rgb, is_device_online, resolve_serial
 
 DEFAULT_CONFIG = ROOT / "config/waydroid_buttons_1706x960.json"
 CANVAS_W, CANVAS_H = 1706, 960
@@ -608,7 +608,8 @@ def make_preview(
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--serial", default=DEFAULT_SERIAL)
+    ap.add_argument("--serial", default=DEFAULT_SERIAL,
+                    help="ADB serial (default: WAYDROID_ADB_SERIAL / ANDROID_SERIAL env)")
     ap.add_argument("--config", default=str(DEFAULT_CONFIG))
     ap.add_argument("--out-dir", default=None)
     ap.add_argument("--preview-out", default=None)
@@ -622,6 +623,13 @@ def main(argv: list[str] | None = None) -> int:
                     help="write 4 independent clean per-state preview PNGs to runs/phase2_preview_clean/")
     ap.add_argument("--per-state-out", default=None)
     args = ap.parse_args(argv)
+    serial_arg = args.serial
+    if args.image is None or args.allow_tap:
+        try:
+            serial_arg = resolve_serial(args.serial)
+        except SerialError as exc:
+            print(f"[calibrate] {exc}")
+            return 2
     config = load_config(args.config)
     if args.per_state_preview:
         ps_out = Path(args.per_state_out) if args.per_state_out else ROOT / "runs/phase2_preview_clean"
@@ -638,17 +646,17 @@ def main(argv: list[str] | None = None) -> int:
 
     # Preview is read-only and is the default action.
     if not args.no_preview:
-        if args.image is None and not is_device_online(args.serial):
-            print(f"[calibrate] device offline: {args.serial}; use --image for offline preview")
+        if args.image is None and not is_device_online(serial_arg):
+            print(f"[calibrate] device offline: {serial_arg}; use --image for offline preview")
             return 2
-        p = make_preview(config, image_path=args.image, serial=args.serial, out_path=preview_out)
+        p = make_preview(config, image_path=args.image, serial=serial_arg, out_path=preview_out)
         print(f"[preview] read-only preview saved -> {p} (zero taps sent)")
     if not args.allow_tap:
         if args.wizard or args.experiment or args.tap:
             print("[calibrate] --allow-tap not set: staying in pure preview mode (zero taps possible).")
         return 0
 
-    backend = AdbTapBackend(args.serial, allow_tap=True)
+    backend = AdbTapBackend(serial_arg, allow_tap=True)
     if args.tap:
         if args.tap not in config["buttons"]:
             print(f"unknown button {args.tap}")
@@ -672,7 +680,7 @@ def main(argv: list[str] | None = None) -> int:
         res = run_wizard(
             config,
             backend=backend,
-            capture_fn=lambda: capture_rgb(args.serial, "png"),
+            capture_fn=lambda: capture_rgb(serial_arg, "png"),
             out_dir=out_dir,
             selected=selected,
         )

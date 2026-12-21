@@ -1,5 +1,5 @@
 {
-  "base_weights": "/home/darling/projects/uno-auto/runs/track_a_v2_train_20261218/yolo/weights/yolo11n.pt",
+  "base_weights": "runs/track_a_v2_train_20261218/yolo/weights/yolo11n.pt",
   "base_weights_mb": 5.614,
   "batch": 16,
   "checkpoint": "runs/track_a_v2_train_20261218/yolo/checkpoints/hand_strip_yolo_best.pt",

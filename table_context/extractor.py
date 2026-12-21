@@ -12,6 +12,7 @@ Read-only perception: never touches the device.
 """
 from __future__ import annotations
 
+import os
 from functools import lru_cache
 from pathlib import Path
 from typing import Any, Callable, Optional
@@ -43,14 +44,23 @@ UNO_ALERT_ROIS = {
     "right": (1366, 360, 220, 170),
 }
 
-_FONT_CANDIDATES = (
-    "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
-    "/home/darling/.local/share/fonts/Inter/Inter-ExtraBold.otf",
-    "/home/darling/.local/share/fonts/Inter/Inter-Black.otf",
-    "/home/darling/.local/share/fonts/Inter/Inter-Bold.otf",
-    "/usr/share/fonts/truetype/ubuntu/Ubuntu-B.ttf",
-    "/usr/share/fonts/truetype/ubuntu/UbuntuSans[wdth,wght].ttf",
-)
+def _font_candidates() -> tuple[str, ...]:
+    """Font paths from UNO_COUNTDOWN_FONT_PATHS env plus system/user defaults."""
+    env_paths = tuple(
+        p for p in os.environ.get("UNO_COUNTDOWN_FONT_PATHS", "").split(os.pathsep) if p
+    )
+    inter_dir = Path.home() / ".local" / "share" / "fonts" / "Inter"
+    return env_paths + (
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+        str(inter_dir / "Inter-ExtraBold.otf"),
+        str(inter_dir / "Inter-Black.otf"),
+        str(inter_dir / "Inter-Bold.otf"),
+        "/usr/share/fonts/truetype/ubuntu/Ubuntu-B.ttf",
+        "/usr/share/fonts/truetype/ubuntu/UbuntuSans[wdth,wght].ttf",
+    )
+
+
+_FONT_CANDIDATES = _font_candidates()
 
 
 def _warm_mask(rgb: np.ndarray) -> tuple[np.ndarray, np.ndarray]:

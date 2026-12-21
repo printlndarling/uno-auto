@@ -299,7 +299,7 @@ python3 tools/check_track_a_split.py
 单元测试（临时目录内合成 PNG，不触碰真实截图/旧 GT）：
 
 ```bash
-PYTHONPATH="/home/darling/.cache/uv/archive-v0/4yttghJ6o8hTwHPz:/home/darling/.cache/uv/archive-v0/MEKeLPrdsr9ggdag:/home/darling/.cache/uv/archive-v0/gYXVNcEzIL1pkxdy:/home/darling/.cache/uv/archive-v0/OXVYoK70EWav0fdV:/home/darling/projects/uno-auto" python3 -m pytest -q tests
+python3 -m pytest -q tests
 ```
 
 测试覆盖：
