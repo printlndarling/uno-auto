@@ -13,14 +13,14 @@ import torch
 from torch.utils.data import DataLoader, WeightedRandomSampler
 from PIL import Image, ImageEnhance
 
-from track_a_v2.features import (
+from track_a_v3.features import (
     IMAGENET_MEAN,
     IMAGENET_STD,
     TOP_V2_INPUT,
     preprocess_symbol_pil,
 )
-from track_a.models import preprocess_pil
-from track_a_v2.models_v2 import (
+from track_a_v3.preprocess import preprocess_pil
+from track_a_v3.models_v2 import (
     COLOR_CLASSES,
     COLOR_TO_IDX,
     SYMBOL_CLASSES,
@@ -229,7 +229,7 @@ def train_top_v3(
         return model, info
 
     if skip_color:
-        from track_a_v2.models_v2 import load_single_model
+        from track_a_v3.models_v2 import load_single_model
         color_model, _cm = load_single_model(ckpt_dir / "top_color_best.pt", device=device)
         old_sum_p = out_dir / "top_v3_summary.json"
         old_c = {}

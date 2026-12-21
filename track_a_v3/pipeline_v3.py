@@ -26,11 +26,9 @@ import numpy as np
 import torch
 from PIL import Image, ImageDraw
 
-from phase1.protocol import Action, map_to_crop, parse_action
-from track_a import schema_v1 as S
-from track_a.models import preprocess_pil
-from track_a.prototypes import hand_slot_cv_spike as HSV
-from track_a_v2.features import (
+from uno_engine.protocol import Action, map_to_crop, parse_action
+from track_a_v3 import schema_v1 as S
+from track_a_v3.features import (
     HAND_COLOR_INPUT,
     HAND_SYMBOL_INPUT,
     IMAGENET_MEAN,
@@ -38,8 +36,8 @@ from track_a_v2.features import (
     TOP_V2_CROP_BOX,
     TOP_V2_INPUT,
 )
-from track_a_v2.models_v2 import decode_color_single, decode_symbol_single, decode_top_v2
-from track_a_v2.pipeline_v2 import (
+from track_a_v3.models_v2 import decode_color_single, decode_symbol_single, decode_top_v2
+from track_a_v3.pipeline_v2 import (
     CANVAS_H,
     CANVAS_W,
     DEFAULT_YOLO_CONF,
@@ -53,21 +51,19 @@ from track_a_v2.pipeline_v2 import (
     nms_xyxy,
     preprocess_symbol_torch,
 )
-from track_a_v2.yolo_data_v2 import (
-    ROI_H as V2_ROI_H,
-    ROI_W as V2_ROI_W,
-    ROI_X as V2_ROI_X,
-    ROI_Y as V2_ROI_Y,
-    _clip_box_to_roi,
-)
-from track_a_v3.yolo_data_v3 import (
-    ROI_H,
-    ROI_W,
-    ROI_X,
-    ROI_Y,
+from track_a_v3.geometry import (
+    HAND_ROI_H as V2_ROI_H,
+    HAND_ROI_W as V2_ROI_W,
+    HAND_ROI_X as V2_ROI_X,
+    HAND_ROI_Y as V2_ROI_Y,
+    V3_ROI_H as ROI_H,
+    V3_ROI_W as ROI_W,
+    V3_ROI_X as ROI_X,
+    V3_ROI_Y as ROI_Y,
     SEARCH_REGION,
     segment_top_card_box,
 )
+from track_a_v3.preprocess import preprocess_pil
 from runtime.match_tracker import MatchTracker
 from runtime.challenge_policy import evaluate_plus4_challenge
 from runtime.ui_detectors import (
@@ -926,7 +922,7 @@ class TrackAV3Predictor(TrackAV2Predictor):
         boxes = self._dedupe_teammate_boxes(items)
         if not boxes:
             return {"cards": [], "colors": [], "boxes": [], "count": 0}
-        from track_a.crops import hand_slot_crop_box
+        from track_a_v3.crops import hand_slot_crop_box
 
         crop_arrays: list[np.ndarray] = []
         h_rgb, w_rgb = rgb.shape[:2]
@@ -1603,7 +1599,7 @@ class TrackAV3Predictor(TrackAV2Predictor):
                 hand_cards = copy.deepcopy(self._modal_hand_cache["hand_cards"])
         else:
             if raw_slots:
-                from track_a.crops import hand_slot_crop_box
+                from track_a_v3.crops import hand_slot_crop_box
 
                 crops = []
                 for sl in raw_slots:

@@ -25,7 +25,7 @@ import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 
-from track_a import schema_v1 as S
+from track_a_v3 import schema_v1 as S
 from track_a.dataset_builder import (
     CAPTURES_ROOT,
     FUSED_DRAFT,

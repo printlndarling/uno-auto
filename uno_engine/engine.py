@@ -27,7 +27,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any, Optional
 
-from phase1.protocol import Action, parse_action
+from uno_engine.protocol import Action, parse_action
 
 from .cards import COLORS, Card, normalize_color, parse_card
 from .rois_bridge import box_center_norm  # tiny helper kept dependency-free

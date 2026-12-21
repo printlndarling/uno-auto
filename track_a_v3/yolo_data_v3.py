@@ -23,7 +23,7 @@ import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageEnhance
 
-from track_a import schema_v1 as S
+from track_a_v3 import schema_v1 as S
 from track_a.dataset_builder import CAPTURES_ROOT, ROOT, TRAIN_ROUNDS, VAL_ROUNDS
 from track_a_v2.top_data_v2 import extract_full_card_templates
 from track_a_v2.yolo_data_v2 import _group_by_image, _make_table_bg, make_synthetic_hand
@@ -34,12 +34,19 @@ from track_a_v3.top_data_v3 import (
     render_procedural_card,
 )
 
-ROI_X, ROI_Y, ROI_W, ROI_H = 430, 270, 980, 690
+from track_a_v3.geometry import (
+    V3_ROI_X as ROI_X,
+    V3_ROI_Y as ROI_Y,
+    V3_ROI_W as ROI_W,
+    V3_ROI_H as ROI_H,
+    SEARCH_REGION,
+    segment_top_card_box,
+)
+
 HAND_ROI_Y_V2 = 575
 HAND_H_V2 = 385
 DEFAULT_OUT = ROOT / "runs/track_a_v3_train_20261218/yolo_dataset"
 FALLBACK_TOP_BOX_ABS = [730, 310, 320, 320]
-SEARCH_REGION = (560, 250, 1260, 720)
 
 
 def box_to_yolo(box, img_w: int = ROI_W, img_h: int = ROI_H, cls: int = 0) -> str:
@@ -68,54 +75,6 @@ def _clip_abs_box_to_roi(box) -> list[int] | None:
     if x1 - x0 < 8 or y1 - y0 < 20:
         return None
     return [x0, y0, x1 - x0, y1 - y0]
-
-
-def segment_top_card_box(rgb: np.ndarray, color: str, symbol: str):
-    """Programmatic colour/wild mask top-card box in full-frame abs coords."""
-    x0, y0, x1, y1 = SEARCH_REGION
-    roi = rgb[y0:min(y1, rgb.shape[0]), x0:min(x1, rgb.shape[1])]
-    if roi.size == 0:
-        return None
-    hsv = cv2.cvtColor(roi, cv2.COLOR_RGB2HSV)
-    h, s, v = hsv[..., 0].astype(np.int16), hsv[..., 1], hsv[..., 2]
-    if symbol in ("wild", "wild4"):
-        white = ((v > 185) & (s < 55)).astype(np.uint8)
-        black = ((v < 90) & (s < 150)).astype(np.uint8)
-        mask = np.maximum(white, black)
-    else:
-        target = {"R": 178, "Y": 26, "G": 64, "B": 103}.get(color)
-        if target is None:
-            return None
-        dh = np.abs(h - target)
-        dh = np.minimum(dh, 180 - dh)
-        mask = ((dh <= 12) & (s > 90) & (v > 50)).astype(np.uint8)
-    mask = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_RECT, (15, 15)))
-    mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_RECT, (5, 5)))
-    n, _lab, stats, cent = cv2.connectedComponentsWithStats(mask, 8)
-    rh, rw = roi.shape[:2]
-    best = None
-    for k in range(1, n):
-        x, y, w, hh, area = (int(val) for val in stats[k])
-        if area < 2500:
-            continue
-        if w < 40 or hh < 50 or w > 480 or hh > 480:
-            continue
-        aspect = w / max(1, hh)
-        if aspect < 0.30 or aspect > 2.2:
-            continue
-        cx, cy = cent[k]
-        dist = math.hypot((cx - rw / 2.0) / rw, (cy - rh / 2.0) / rh)
-        score = area / (1.0 + 0.5 * dist)
-        if best is None or score > best[0]:
-            best = (score, x, y, w, hh)
-    if best is None:
-        return None
-    _sc, x, y, w, hh = best
-    exp = 0.14
-    ex, ey = int(round(w * exp)), int(round(hh * exp))
-    ax0, ay0 = max(0, x - ex), max(0, y - ey)
-    ax1, ay1 = min(rw, x + w + ex), min(rh, y + hh + ey)
-    return [ax0 + x0, ay0 + y0, ax1 - ax0, ay1 - ay0]
 
 
 def _paste_rotated_card(base: Image.Image, tile: Image.Image, rng: random.Random, cx: int, cy: int, target_w: int):
