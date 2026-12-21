@@ -1,0 +1,63 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "uno-auto"
+version = "0.1.0"
+description = "Lightweight vision perception, deterministic rule engine, and guarded Waydroid runner for UNO Duo (2v2)."
+readme = "README.md"
+requires-python = ">=3.11"
+# TODO: Add `license` after selecting a repository LICENSE file.
+dependencies = [
+    "numpy",
+    "pillow",
+    "opencv-python",
+    "requests",
+]
+
+[project.optional-dependencies]
+inference = [
+    "onnxruntime",
+    "torch",
+]
+train = [
+    "onnxruntime",
+    "torch",
+    "torchvision",
+    "ultralytics",
+]
+dev = [
+    "pytest",
+    "ruff",
+]
+
+[tool.setuptools.packages.find]
+include = [
+    "uno_engine*",
+    "runtime*",
+    "vision_gate*",
+    "table_context*",
+    "track_a_v3*",
+    "phase1*",
+    "track_a*",
+    "track_a_v2*",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+exclude = [
+    "runs",
+    "archive",
+    "docs",
+    "data",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+ignore = ["E501"]
