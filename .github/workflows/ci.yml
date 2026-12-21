@@ -1,0 +1,15 @@
+name: CI
+on:
+  push: { branches: [main] }
+  pull_request: { branches: [main] }
+jobs:
+  static-and-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install numpy pillow opencv-python-headless requests pytest ruff
+      - run: python -m compileall -q uno_engine runtime vision_gate table_context track_a_v3 phase1 track_a track_a_v2 tools scripts tests
+      - run: ruff check --select E9,F63,F7,F82 uno_engine runtime vision_gate table_context track_a_v3
+      - run: pytest --collect-only -q
