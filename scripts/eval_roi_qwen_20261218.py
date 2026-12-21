@@ -25,9 +25,9 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from phase1.annotations import bucket_for  # noqa: E402
-from phase1.imageops import prepare  # noqa: E402
-from phase1.report import (  # noqa: E402
+from legacy.phase1.annotations import bucket_for  # noqa: E402
+from legacy.phase1.imageops import prepare  # noqa: E402
+from legacy.phase1.report import (  # noqa: E402
     _definite, latency_stats, normalize_card,
 )
 from vision_gate.rois import ROIS  # noqa: E402

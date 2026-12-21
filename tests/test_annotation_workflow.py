@@ -16,9 +16,9 @@ from pathlib import Path
 
 from PIL import Image
 
-from phase1 import annotations as A
-from phase1.config import Config, load_config
-from phase1.report import build_summary, evaluate_row, render_markdown
+from legacy.phase1 import annotations as A
+from legacy.phase1.config import Config, load_config
+from legacy.phase1.report import build_summary, evaluate_row, render_markdown
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -214,7 +214,7 @@ class ReportMetricsTest(Base):
         x_crop = y_crop = None
         w, h = (200, 100) if image_id == "img_a" else (300, 100)
         if x_norm is not None:
-            from phase1.protocol import map_to_crop
+            from legacy.phase1.protocol import map_to_crop
             x_crop, y_crop = map_to_crop(x_norm, y_norm, w, h)
         return {"run_id": "t", "variant": variant, "image_id": image_id, "image_target": variant.split("_mt")[0],
                 "max_tokens": int(variant.split("_mt")[1]), "crop_box": [0, 0, w, h], "crop_size": [w, h],

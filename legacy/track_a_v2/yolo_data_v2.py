@@ -25,9 +25,9 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageEnhance
 
-from track_a import schema_v1 as S
-from track_a.dataset_builder import CAPTURES_ROOT, ROOT, TRAIN_ROUNDS, VAL_ROUNDS, load_fused
-from track_a_v2.top_data_v2 import extract_full_card_templates
+from legacy.track_a import schema_v1 as S
+from legacy.track_a.dataset_builder import CAPTURES_ROOT, ROOT, TRAIN_ROUNDS, VAL_ROUNDS, load_fused
+from legacy.track_a_v2.top_data_v2 import extract_full_card_templates
 
 ROI_X, ROI_Y, ROI_W, ROI_H = 430, 575, 980, 385
 DEFAULT_OUT = ROOT / "runs/track_a_v2_train_20261218/yolo_dataset"

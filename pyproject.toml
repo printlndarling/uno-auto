@@ -39,14 +39,13 @@ include = [
     "vision_gate*",
     "table_context*",
     "track_a_v3*",
-    "phase1*",
-    "track_a*",
-    "track_a_v2*",
+    "legacy*",
 ]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
+pythonpath = ["."]
 
 [tool.ruff]
 line-length = 100

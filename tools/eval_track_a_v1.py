@@ -32,8 +32,8 @@ if str(ROOT) not in sys.path:
 
 from PIL import Image, ImageDraw, ImageFont  # noqa: E402
 
-from phase1.annotations import ACTION_KINDS, COLORS, COORD_KINDS, SCENES, bucket_for  # noqa: E402
-from phase1.report import (  # noqa: E402
+from legacy.phase1.annotations import ACTION_KINDS, COLORS, COORD_KINDS, SCENES, bucket_for  # noqa: E402
+from legacy.phase1.report import (  # noqa: E402
     _definite,
     evaluate_row,
     latency_stats,
@@ -41,8 +41,8 @@ from phase1.report import (  # noqa: E402
     normalize_color,
     normalize_scene,
 )
-from track_a import schema_v1 as S  # noqa: E402
-from track_a.crops import TOP_CROP_BOX  # noqa: E402
+from legacy.track_a import schema_v1 as S  # noqa: E402
+from legacy.track_a.crops import TOP_CROP_BOX  # noqa: E402
 
 GOLD_PATH = ROOT / "data/annotations/annotations.jsonl"
 GOLD_SHA_EXPECTED = "90109a839506c956f6da5ba32781ca9ef246a0d7196fe1708819b753cc8ee2e3"
@@ -1187,7 +1187,7 @@ def main(argv: list[str] | None = None) -> int:
     sha_before = audit_gold()
     gts = load_gold()
 
-    from track_a.pipeline import TrackAPredictor
+    from legacy.track_a.pipeline import TrackAPredictor
 
     predictor = TrackAPredictor(hand_ckpt, top_ckpt)
 

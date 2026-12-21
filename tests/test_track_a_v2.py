@@ -20,8 +20,8 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from track_a_v2 import features as F  # noqa: E402
-from track_a_v2.diagnose_v1 import parse_label  # noqa: E402
+from legacy.track_a_v2 import features as F  # noqa: E402
+from legacy.track_a_v2.diagnose_v1 import parse_label  # noqa: E402
 
 EXPECTED_GOLD_SHA = "90109a839506c956f6da5ba32781ca9ef246a0d7196fe1708819b753cc8ee2e3"
 
@@ -97,7 +97,7 @@ def test_preprocess_symbol_pil_and_channels_consistent():
 def test_preprocess_symbol_torch_matches_cpu_and_color_invariant():
     torch = pytest.importorskip("torch")
     pytest.importorskip("torchvision")
-    from track_a_v2.pipeline_v2 import preprocess_symbol_torch
+    from legacy.track_a_v2.pipeline_v2 import preprocess_symbol_torch
 
     im_r = _glyph_card((200, 30, 30), size=(256, 128))
     im_b = _glyph_card((30, 30, 200), size=(256, 128))
@@ -127,7 +127,7 @@ def _logits(n: int, idx: int, hot: float = 6.0):
 
 def test_decode_top_v2_gate_consistency_wild_and_unknown():
     torch = pytest.importorskip("torch")
-    from track_a_v2 import models_v2 as M
+    from legacy.track_a_v2 import models_v2 as M
 
     ci = lambda c: M.COLOR_TO_IDX[c]
     si = lambda s: M.SYMBOL_TO_IDX[s]
@@ -152,7 +152,7 @@ def test_decode_top_v2_gate_consistency_wild_and_unknown():
     d6 = M.decode_top_v2(_logits(6, ci("UNKNOWN")), _logits(16, si("7")), effective_color="R")
     assert (d6["color"], d6["symbol"]) == ("UNKNOWN", "UNKNOWN")
     # Schema combo guard helper accepts all decoded definite results.
-    from track_a import schema_v1 as S
+    from legacy.track_a import schema_v1 as S
 
     assert S.valid_color_symbol_combo("G", "7", allow_partial_unknown=True)
     assert S.valid_color_symbol_combo("WILD", "wild4", allow_partial_unknown=True)
@@ -163,7 +163,7 @@ def test_decode_top_v2_gate_consistency_wild_and_unknown():
 # Task 3 top_card_v2 data builder helpers
 # ---------------------------------------------------------------------------
 def test_extract_full_card_templates_rejects_narrow_strips_and_holdout(tmp_path):
-    from track_a_v2 import top_data_v2 as TD
+    from legacy.track_a_v2 import top_data_v2 as TD
 
     img_rel = "frame.png"
     Image.new("RGB", (400, 300), (200, 30, 30)).save(tmp_path / img_rel)
@@ -197,7 +197,7 @@ def test_extract_full_card_templates_rejects_narrow_strips_and_holdout(tmp_path)
 
 
 def test_recolor_tile_hue_is_label_consistent_and_preserves_white():
-    from track_a_v2 import top_data_v2 as TD
+    from legacy.track_a_v2 import top_data_v2 as TD
 
     im = Image.new("RGB", (64, 64), (200, 25, 25))
     ImageDraw.Draw(im).rectangle([26, 20, 38, 44], fill=(250, 250, 250))
@@ -216,7 +216,7 @@ def test_recolor_tile_hue_is_label_consistent_and_preserves_white():
 
 
 def test_make_synthetic_top_canvas_and_negative():
-    from track_a_v2 import top_data_v2 as TD
+    from legacy.track_a_v2 import top_data_v2 as TD
 
     tile = Image.new("RGB", (160, 220), (200, 30, 30))
     ImageDraw.Draw(tile).rectangle([30, 30, 130, 100], fill=(250, 250, 250))
@@ -241,7 +241,7 @@ def test_make_synthetic_top_canvas_and_negative():
 # Task 4 YOLO dataset builder / label geometry
 # ---------------------------------------------------------------------------
 def test_yolo_box_roundtrip_and_roi_clip():
-    from track_a_v2 import yolo_data_v2 as YD
+    from legacy.track_a_v2 import yolo_data_v2 as YD
 
     line = YD.box_to_yolo([100, 40, 73, 205])
     parts = line.split()
@@ -256,7 +256,7 @@ def test_yolo_box_roundtrip_and_roi_clip():
 
 
 def test_make_synthetic_hand_exact_left_exposed_boxes():
-    from track_a_v2 import yolo_data_v2 as YD
+    from legacy.track_a_v2 import yolo_data_v2 as YD
 
     tiles = []
     for color in ((200, 30, 30), (30, 30, 200), (30, 180, 30)):
@@ -291,7 +291,7 @@ def test_make_synthetic_hand_exact_left_exposed_boxes():
 # Pipeline v2 helpers
 # ---------------------------------------------------------------------------
 def test_letterbox_yolo_shape_padding_and_transform():
-    from track_a_v2.pipeline_v2 import letterbox_yolo
+    from legacy.track_a_v2.pipeline_v2 import letterbox_yolo
 
     roi = np.zeros((385, 980, 3), dtype=np.uint8)
     roi[..., 0] = 255
@@ -316,7 +316,7 @@ def test_letterbox_yolo_shape_padding_and_transform():
 
 
 def test_decode_yolo_output_nms_and_geometry():
-    from track_a_v2.pipeline_v2 import decode_yolo_output, nms_xyxy
+    from legacy.track_a_v2.pipeline_v2 import decode_yolo_output, nms_xyxy
 
     r, left, top = 0.5, 10.0, 20.0
     # ROI box (100,50,60,200) -> letterbox cx,cy,w,h = (75,95,30,100)
@@ -344,7 +344,7 @@ def test_decode_yolo_output_nms_and_geometry():
 
 
 def test_make_slot_dict_geometry_and_clamping():
-    from track_a_v2.pipeline_v2 import make_slot_dict
+    from legacy.track_a_v2.pipeline_v2 import make_slot_dict
 
     s = make_slot_dict(3, [650, 740, 80, 210])
     assert s["slot"] == 3
@@ -362,7 +362,7 @@ def test_make_slot_dict_geometry_and_clamping():
 
 def test_decode_color_symbol_single_and_alias_parse():
     torch = pytest.importorskip("torch")
-    from track_a_v2 import models_v2 as M
+    from legacy.track_a_v2 import models_v2 as M
 
     cp = M.decode_color_single(_logits(len(M.COLOR_CLASSES), M.COLOR_TO_IDX["Y"]))
     assert cp[0]["color"] == "Y" and cp[0]["probability"] > 0.9

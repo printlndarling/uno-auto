@@ -7,8 +7,8 @@ import json
 from collections import Counter
 from pathlib import Path
 
-from phase1.annotations import record_status
-from phase1.report import (
+from legacy.phase1.annotations import record_status
+from legacy.phase1.report import (
     evaluate_row, latency_stats, normalize_card, normalize_color,
     normalize_scene, parse_countdown,
 )

@@ -44,12 +44,12 @@ from typing import Any, Iterable
 import numpy as np
 from PIL import Image, ImageEnhance, ImageFilter
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from track_a import schema_v1 as S  # noqa: E402
-from track_a.crops import TOP_CROP_BOX, hand_slot_crop_box  # noqa: E402
+from legacy.track_a import schema_v1 as S  # noqa: E402
+from legacy.track_a.crops import TOP_CROP_BOX, hand_slot_crop_box  # noqa: E402
 
 FUSED_DRAFT = ROOT / "runs/m1_fused_draft_20261218/draft_fused_all_518_v1.jsonl"
 CAPTURES_ROOT = ROOT / "data/captures_track_a_v1"

@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from track_a import schema_v1 as S  # noqa: E402
+from legacy.track_a import schema_v1 as S  # noqa: E402
 
 M1_DIR = ROOT / "runs" / "m1_triage_20261218"
 CAPTURES = ROOT / "data" / "captures_track_a_v1"

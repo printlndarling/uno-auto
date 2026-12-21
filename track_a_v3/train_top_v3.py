@@ -28,7 +28,7 @@ from track_a_v3.models_v2 import (
     SingleHeadNet,
     save_checkpoint,
 )
-from track_a_v2.train_top_v2 import (
+from legacy.track_a_v2.train_top_v2 import (
     TopV2Dataset,
     _augment_geometry,
     _load_manifest,

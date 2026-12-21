@@ -26,7 +26,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 
 from track_a_v3 import schema_v1 as S
-from track_a.dataset_builder import (
+from legacy.track_a.dataset_builder import (
     CAPTURES_ROOT,
     FUSED_DRAFT,
     HOLDOUT_ROUNDS,
@@ -37,7 +37,7 @@ from track_a.dataset_builder import (
     load_fused,
     split_for_round,
 )
-from track_a_v2.top_data_v2 import (
+from legacy.track_a_v2.top_data_v2 import (
     CANVAS,
     STANDARD_COLORS,
     _paste_card,
@@ -48,7 +48,7 @@ from track_a_v2.top_data_v2 import (
     recolor_tile_hue,
 )
 
-from track_a_v2.yolo_data_v2 import _load_manifest
+from legacy.track_a_v2.yolo_data_v2 import _load_manifest
 
 DEFAULT_OUT = ROOT / "runs/track_a_v3_train_20261218/top_v3/dataset"
 PROCEDURAL_SYMBOLS = ("0", "2", "6", "9", "wild", "wild4")

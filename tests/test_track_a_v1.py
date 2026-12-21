@@ -17,9 +17,9 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from track_a import dataset_builder as DB  # noqa: E402
-from track_a import schema_v1 as S  # noqa: E402
-from track_a.crops import (  # noqa: E402
+from legacy.track_a import dataset_builder as DB  # noqa: E402
+from legacy.track_a import schema_v1 as S  # noqa: E402
+from legacy.track_a.crops import (  # noqa: E402
     HAND_CROP_MIN_WIDTH,
     HAND_CROP_WIDTH_RATIO,
     TOP_CROP_BOX,
@@ -189,7 +189,7 @@ def test_built_dataset_manifests_have_strict_round_split_and_no_gold_leakage():
 # ---------------------------------------------------------------------------
 def test_model_classes_aliases_and_decode():
     torch = pytest.importorskip("torch")
-    from track_a import models as M
+    from legacy.track_a import models as M
 
     assert M.COLOR_CLASSES == tuple(S.COLOR_VALUES)
     assert M.SYMBOL_CLASSES == tuple(S.SYMBOL_VALUES)
@@ -237,7 +237,7 @@ def test_model_classes_aliases_and_decode():
 
 def test_model_forward_signature_and_param_budget():
     torch = pytest.importorskip("torch")
-    from track_a import models as M
+    from legacy.track_a import models as M
 
     model = M.DualHeadNet(pretrained=False)
     model.eval()
@@ -253,7 +253,7 @@ def test_model_forward_signature_and_param_budget():
 
 def test_pipeline_end_to_end_smoke_on_frozen_screenshot_cpu():
     pytest.importorskip("torch")
-    from track_a.pipeline import TrackAPredictor
+    from legacy.track_a.pipeline import TrackAPredictor
 
     hand_ckpt = ROOT / "runs/track_a_v1_train_20261218/checkpoints/hand_slot_cls_best.pt"
     top_ckpt = ROOT / "runs/track_a_v1_train_20261218/checkpoints/top_card_cls_best.pt"

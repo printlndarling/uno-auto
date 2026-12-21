@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import pytest
 
-from phase1.protocol import parse_action
+from legacy.phase1.protocol import parse_action
 from uno_engine.cards import Card, format_card, normalize_color, parse_card
 from uno_engine.engine import choose_color, decide
 from uno_engine.rois_bridge import box_center_norm

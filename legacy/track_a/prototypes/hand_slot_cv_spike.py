@@ -42,11 +42,11 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from phase1.protocol import parse_action  # noqa: E402
+from legacy.phase1.protocol import parse_action  # noqa: E402
 from vision_gate.rois import CANVAS_H, CANVAS_W, FENCE_Y_NORM, ROIS, norm_from_pixel  # noqa: E402
 
 RUN_ID = "m0_hand_slot_cv_spike"
@@ -608,7 +608,7 @@ def main(argv=None) -> int:
     md = []
     md.append(f"# M0 纯 CV 手牌槽位分割快筛（{RUN_ID}）\n")
     md.append(f"- 生成时间: `{summary['generated_at']}`")
-    md.append(f"- 脚本: `track_a/prototypes/hand_slot_cv_spike.py`（仅 numpy + Pillow，只读冻结 43 张截图与标注）")
+    md.append(f"- 脚本: `legacy/track_a/prototypes/hand_slot_cv_spike.py`（仅 numpy + Pillow，只读冻结 43 张截图与标注）")
     md.append(f"- hand ROI: `{list(HAND_ROI)}`（vision_gate 冻结 ROI），参数: 白像素阈值 min(R,G,B)>={WHITE_MIN}，"
               f"垂直白边最小连续长度 {MIN_VERTICAL_RUN}px，相邻列合并 <= {STRIPE_COLUMN_GAP}px")
     md.append(f"- 标注哈希前后: `{ann_sha_before}` → `{summary['annotations_sha256_after']}`（一致={ann_sha_before == summary['annotations_sha256_after']}）\n")

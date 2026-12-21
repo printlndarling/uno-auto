@@ -27,8 +27,8 @@ import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
 
-from track_a import schema_v1 as S
-from track_a.dataset_builder import (
+from legacy.track_a import schema_v1 as S
+from legacy.track_a.dataset_builder import (
     BG_BOXES,
     CAPTURES_ROOT,
     FUSED_DRAFT,
@@ -42,7 +42,7 @@ from track_a.dataset_builder import (
     load_fused,
     split_for_round,
 )
-from track_a_v2.features import TOP_V2_CROP_BOX
+from legacy.track_a_v2.features import TOP_V2_CROP_BOX
 
 CANVAS = int(TOP_V2_CROP_BOX[2])  # 320
 FULL_TILE_MIN_WIDTH = 140

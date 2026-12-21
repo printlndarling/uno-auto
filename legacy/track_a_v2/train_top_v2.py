@@ -13,15 +13,15 @@ import torch
 from PIL import Image, ImageEnhance
 from torch.utils.data import DataLoader, Dataset, WeightedRandomSampler
 
-from track_a import schema_v1 as S
-from track_a_v2.features import (
+from legacy.track_a import schema_v1 as S
+from legacy.track_a_v2.features import (
     IMAGENET_MEAN,
     IMAGENET_STD,
     TOP_V2_INPUT,
     preprocess_symbol_pil,
 )
-from track_a.models import preprocess_pil
-from track_a_v2.models_v2 import (
+from legacy.track_a.models import preprocess_pil
+from legacy.track_a_v2.models_v2 import (
     COLOR_CLASSES,
     COLOR_TO_IDX,
     SYMBOL_CLASSES,
@@ -32,7 +32,7 @@ from track_a_v2.models_v2 import (
     save_checkpoint,
 )
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_OUT = ROOT / "runs/track_a_v2_train_20261218/top_v2"
 
 

@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from track_a import schema_v1 as S  # noqa: E402
+from legacy.track_a import schema_v1 as S  # noqa: E402
 
 
 def _load_tool(name: str, rel: str):

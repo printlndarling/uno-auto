@@ -14,8 +14,8 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from phase1.annotations import COLORS, COORD_KINDS, COLOR_KINDS, SCENES
-from phase1.report import (
+from legacy.phase1.annotations import COLORS, COORD_KINDS, COLOR_KINDS, SCENES
+from legacy.phase1.report import (
     latency_stats, normalize_card, normalize_color, normalize_scene, parse_countdown,
 )
 

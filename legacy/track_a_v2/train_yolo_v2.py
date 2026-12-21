@@ -9,7 +9,7 @@ from pathlib import Path
 
 import torch
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_YOLO_DIR = ROOT / "runs/track_a_v2_train_20261218/yolo"
 DEFAULT_DATA = ROOT / "runs/track_a_v2_train_20261218/yolo_dataset/data.yaml"
 DEFAULT_WEIGHTS = DEFAULT_YOLO_DIR / "weights/yolo11n.pt"

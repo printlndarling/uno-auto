@@ -27,11 +27,11 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from phase1.annotations import load as load_annotations  # noqa: E402
-from phase1.config import load_config  # noqa: E402
-from phase1.protocol import parse_action, map_to_crop  # noqa: E402
-from phase1.report import evaluate_row  # noqa: E402
-from phase1.tuned_prompts import get_prompt_set  # noqa: E402
+from legacy.phase1.annotations import load as load_annotations  # noqa: E402
+from legacy.phase1.config import load_config  # noqa: E402
+from legacy.phase1.protocol import parse_action, map_to_crop  # noqa: E402
+from legacy.phase1.report import evaluate_row  # noqa: E402
+from legacy.phase1.tuned_prompts import get_prompt_set  # noqa: E402
 
 RUN_ID = "game_duo_deepseek_v4flash_20261218_v1"
 RUN_DIR = ROOT / "runs" / RUN_ID

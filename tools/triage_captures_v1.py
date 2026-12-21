@@ -4,7 +4,7 @@
 Read-only on:
   * data/captures_track_a_v1/ (manifest.jsonl + all original PNGs, never modified)
   * frozen data/annotations/annotations.jsonl (hash checked before/after)
-  * frozen vision_gate/ and track_a/prototypes/hand_slot_cv_spike.py
+  * frozen vision_gate/ and legacy/track_a/prototypes/hand_slot_cv_spike.py
     (NO threshold/rule/parameter tuning: pure unseen-round blind evaluation)
 
 Writes ONLY into an independent output directory (default
@@ -36,9 +36,9 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from phase1.protocol import parse_action  # noqa: E402
-from track_a import schema_v1 as S  # noqa: E402
-from track_a.prototypes import hand_slot_cv_spike as CV  # noqa: E402
+from legacy.phase1.protocol import parse_action  # noqa: E402
+from legacy.track_a import schema_v1 as S  # noqa: E402
+from legacy.track_a.prototypes import hand_slot_cv_spike as CV  # noqa: E402
 from vision_gate.gate import analyze_path as vg_analyze_path  # noqa: E402
 from vision_gate.rois import FENCE_Y_NORM, ROIS, norm_from_pixel  # noqa: E402
 

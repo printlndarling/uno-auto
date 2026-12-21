@@ -12,9 +12,9 @@ import re
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from phase1.annotations import record_status
-from phase1.config import load_config
-from phase1.report import normalize_card, normalize_color, normalize_scene, parse_countdown
+from legacy.phase1.annotations import record_status
+from legacy.phase1.config import load_config
+from legacy.phase1.report import normalize_card, normalize_color, normalize_scene, parse_countdown
 
 ROOT = Path(__file__).resolve().parent.parent
 RUN_ID = "game_duo_screening_20261218_v2"

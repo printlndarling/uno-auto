@@ -21,8 +21,8 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from phase1.annotations import COLORS, SCENES  # noqa: E402
-from phase1.report import _definite, latency_stats, normalize_color, normalize_scene  # noqa: E402
+from legacy.phase1.annotations import COLORS, SCENES  # noqa: E402
+from legacy.phase1.report import _definite, latency_stats, normalize_color, normalize_scene  # noqa: E402
 from vision_gate.gate import analyze_path, analyze_rgb  # noqa: E402
 from vision_gate.rois import ROIS  # noqa: E402
 

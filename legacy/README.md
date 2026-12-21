@@ -1,13 +1,20 @@
 # Legacy Packages
 
-当前根目录暂保留 `phase1/`、`track_a/` 与 `track_a_v2/`，因为静态导入检查显示它们仍被现役包与测试直接依赖：
+`phase1/`、`track_a/`、`track_a_v2/` 已迁移到本目录，供历史工具、训练数据构建脚本与回归测试使用；现役推理链路不再直接导入这些旧包。
 
-- **`phase1`**（20 个文件导入）：含 `uno_engine/engine.py`、`track_a_v3/pipeline_v3.py` 及多组 `tools/`、`scripts/`、`tests/`。
-- **`track_a`**（22 个文件导入）：含 `track_a_v3/pipeline_v3.py`、`top_data_v3.py`、`train_top_v3.py`、`yolo_data_v3.py` 及相关 `tools/`、`tests/`。
-- **`track_a_v2`**（7 个文件导入）：含 `track_a_v3/*`、`tools/calibrate_phase2_waydroid.py`、`tools/eval_track_a_v2.py`、`tests/test_track_a_v2.py`。
+## 目录
 
-由于缺乏本地 `pytest` 验证环境，本轮未强行移动上述 3 个包以免造成断链。后续在本地 IDE 迁移时，建议按以下顺序执行并运行 `pytest`：
+- `legacy/phase1/`：历史 Phase 1 标注/评测/提示词工具；其中冻结动作协议已抽离到 `uno_engine/protocol.py`，`legacy/phase1/protocol.py` 仅保留兼容转发。
+- `legacy/track_a/`：Track A v1 数据构建/训练/旧管线；`schema_v1.py` 与 `crops.py` 的现役实现位于 `track_a_v3/`，旧路径保留兼容转发。
+- `legacy/track_a_v2/`：Track A v2 数据构建/训练/诊断；`features.py`、`models_v2.py`、`pipeline_v2.py` 的现役实现已抽离到 `track_a_v3/`，旧路径保留兼容转发。
 
-1. 将被 `uno_engine` 与 `track_a_v3` 复用的最小公共协议/数据工具抽离至现役公共模块。
-2. 将剩余旧代码迁入 `legacy/`，同步更新全部跨包 `import` 与 `pyproject.toml`。
-3. 清理 `track_a_v3 -> runtime` 与 `runtime -> track_a_v3` 的循环依赖。
+## 现役抽离模块
+
+- `uno_engine/protocol.py`：冻结动作协议解析与坐标映射（`phase1.protocol` 的现役副本）。
+- `track_a_v3/schema_v1.py`、`track_a_v3/crops.py`、`track_a_v3/features.py`、`track_a_v3/models_v2.py`、`track_a_v3/pipeline_v2.py`、`track_a_v3/preprocess.py`、`track_a_v3/geometry.py`、`track_a_v3/cv_hand_slots.py`：`track_a_v3.pipeline_v3` 推理所需的最小数据/几何/模型工具。
+
+## 依赖方向
+
+- 现役 `runtime/` 不导入 `track_a_v3/` 或 `legacy/`；`track_a_v3/` 可单向依赖 `runtime/`（例如 `match_tracker`、`challenge_policy`、`ui_detectors`）。
+- 采集 + v3 联合 benchmark 已从 `runtime.waydroid_capture` 移到 `track_a_v3.capture_benchmark`（`python -m track_a_v3.capture_benchmark --help`），避免 `runtime` 与 `track_a_v3` 双向循环依赖。
+- 旧包内 `ROOT` 路径已按 `legacy/<pkg>/` 层级修正，运行时仍指向仓库根目录。

@@ -22,8 +22,8 @@ if str(ROOT) not in sys.path:
 import numpy as np
 from PIL import Image, ImageDraw
 
-from phase1.annotations import bucket_for
-from phase1.report import latency_stats
+from legacy.phase1.annotations import bucket_for
+from legacy.phase1.report import latency_stats
 from tools.eval_track_a_v1 import (
     BASELINES,
     CAPTURES_ROOT,
@@ -43,7 +43,7 @@ from tools.eval_track_a_v1 import (
     score_gold,
     sha256_file,
 )
-from track_a_v2.diagnose_v1 import parse_label
+from legacy.track_a_v2.diagnose_v1 import parse_label
 
 V2_DIR = Path(os.environ["TRACK_A_V2_EVAL_DIR"]) if os.environ.get("TRACK_A_V2_EVAL_DIR") else (ROOT / "runs/eval_track_a_v2")
 TRAIN_DIR = ROOT / "runs/track_a_v2_train_20261218"
@@ -248,19 +248,19 @@ def evaluate_r02_route(predictor, sources: list[dict], route: str) -> tuple[list
 
 
 def normalize_card_or_none(v: Any) -> Any:
-    from phase1.report import normalize_card
+    from legacy.phase1.report import normalize_card
 
     return None if v is None else normalize_card(v)
 
 
 def normalize_scene_or_none(v: Any) -> Any:
-    from phase1.report import normalize_scene
+    from legacy.phase1.report import normalize_scene
 
     return None if v is None else normalize_scene(v)
 
 
 def normalize_color_or_none(v: Any) -> Any:
-    from phase1.report import normalize_color
+    from legacy.phase1.report import normalize_color
 
     return None if v is None else normalize_color(v)
 
@@ -443,7 +443,7 @@ def benchmark_route(predictor, sources: list[dict], route: str, out_path: Path, 
     hc_dist = Counter(r["hand_count"] for r in rows)
     yolo_pure = None
     if route == "B" and getattr(predictor, "_yolo_session", None) is not None:
-        from track_a_v2.pipeline_v2 import ROI_H, ROI_W, ROI_X, ROI_Y, letterbox_yolo
+        from legacy.track_a_v2.pipeline_v2 import ROI_H, ROI_W, ROI_X, ROI_Y, letterbox_yolo
 
         xs = []
         for p_img in bench_paths:
@@ -825,7 +825,7 @@ def main(argv: list[str] | None = None) -> int:
             k, v = kv.split("=", 1)
             ckpts[k.strip()] = Path(v.strip())
 
-    from track_a_v2.pipeline_v2 import TrackAV2Predictor
+    from legacy.track_a_v2.pipeline_v2 import TrackAV2Predictor
 
     pred = TrackAV2Predictor(
         hand_color_ckpt=ckpts["hand_color_ckpt"],

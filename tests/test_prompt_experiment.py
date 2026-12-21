@@ -1,7 +1,7 @@
 import unittest
 
-from phase1.prompt import STATE_PROBE, build_system_prompt
-from phase1.tuned_prompts import get_prompt_set
+from legacy.phase1.prompt import STATE_PROBE, build_system_prompt
+from legacy.phase1.tuned_prompts import get_prompt_set
 
 
 class PromptExperimentTest(unittest.TestCase):

@@ -34,12 +34,12 @@ from torch import nn
 from torch.utils.data import DataLoader, Dataset, WeightedRandomSampler
 from torchvision import transforms as T
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from track_a import schema_v1 as S  # noqa: E402
-from track_a.dataset_builder import (  # noqa: E402
+from legacy.track_a import schema_v1 as S  # noqa: E402
+from legacy.track_a.dataset_builder import (  # noqa: E402
     CAPTURES_ROOT,
     DEFINITE_SYMBOLS,
     TRAIN_ROUNDS,
@@ -50,7 +50,7 @@ from track_a.dataset_builder import (  # noqa: E402
     audit_gold,
     load_fused,
 )
-from track_a.models import (  # noqa: E402
+from legacy.track_a.models import (  # noqa: E402
     COLOR_CLASSES,
     COLOR_TO_IDX,
     HAND_INPUT_SIZE,

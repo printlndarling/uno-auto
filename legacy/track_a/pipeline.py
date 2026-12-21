@@ -19,10 +19,10 @@ import numpy as np
 import torch
 from PIL import Image
 
-from phase1.protocol import map_to_crop, parse_action
-from track_a import schema_v1 as S
-from track_a.crops import TOP_CROP_BOX, hand_slot_crop_box
-from track_a.models import (
+from legacy.phase1.protocol import map_to_crop, parse_action
+from legacy.track_a import schema_v1 as S
+from legacy.track_a.crops import TOP_CROP_BOX, hand_slot_crop_box
+from legacy.track_a.models import (
     HAND_INPUT_SIZE,
     TOP_INPUT_SIZE,
     decode_hand_logits,
@@ -30,7 +30,7 @@ from track_a.models import (
     load_model,
     preprocess_pil,
 )
-from track_a.prototypes import hand_slot_cv_spike as HSV
+from legacy.track_a.prototypes import hand_slot_cv_spike as HSV
 from uno_engine.engine import decide
 from uno_engine.state import GameState
 from vision_gate.gate import analyze_rgb

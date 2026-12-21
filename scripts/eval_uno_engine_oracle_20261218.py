@@ -21,8 +21,8 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from phase1.protocol import map_to_crop, parse_action  # noqa: E402
-from phase1.report import evaluate_row, latency_stats  # noqa: E402
+from legacy.phase1.protocol import map_to_crop, parse_action  # noqa: E402
+from legacy.phase1.report import evaluate_row, latency_stats  # noqa: E402
 from uno_engine.engine import decide  # noqa: E402
 from uno_engine.oracle import state_from_annotation  # noqa: E402
 

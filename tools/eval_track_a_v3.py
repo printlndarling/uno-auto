@@ -24,7 +24,7 @@ if str(ROOT) not in sys.path:
 import numpy as np
 from PIL import Image
 
-from phase1.report import latency_stats
+from legacy.phase1.report import latency_stats
 from tools.eval_track_a_v1 import (
     CAPTURES_ROOT,
     GOLD_SHA_EXPECTED,

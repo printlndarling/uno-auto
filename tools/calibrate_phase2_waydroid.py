@@ -320,7 +320,7 @@ def detect_hand_slots(rgb: np.ndarray, predictor: Any = None) -> dict:
             boxes.append([rx + ROI_X, ry + ROI_Y, rw, rh])
     else:
         import torch  # noqa: F401
-        from track_a_v2.pipeline_v2 import (
+        from legacy.track_a_v2.pipeline_v2 import (
             ROI_H,
             ROI_W,
             ROI_X,

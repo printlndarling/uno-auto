@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from track_a import schema_v1 as S  # noqa: E402
+from legacy.track_a import schema_v1 as S  # noqa: E402
 
 RUN_DIR = ROOT / "runs" / "m1_fused_draft_20261218"
 ALL_DRAFT = RUN_DIR / "draft_fused_all_518_v1.jsonl"

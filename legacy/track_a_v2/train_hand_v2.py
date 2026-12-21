@@ -22,20 +22,20 @@ from torch import nn
 from torch.utils.data import DataLoader, Dataset, WeightedRandomSampler
 from torchvision import transforms as T
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from track_a.models import preprocess_pil  # noqa: E402
-from track_a import schema_v1 as S  # noqa: E402
-from track_a_v2.features import (  # noqa: E402
+from legacy.track_a.models import preprocess_pil  # noqa: E402
+from legacy.track_a import schema_v1 as S  # noqa: E402
+from legacy.track_a_v2.features import (  # noqa: E402
     HAND_COLOR_INPUT,
     HAND_SYMBOL_INPUT,
     IMAGENET_MEAN,
     IMAGENET_STD,
     preprocess_symbol_pil,
 )
-from track_a_v2.models_v2 import (  # noqa: E402
+from legacy.track_a_v2.models_v2 import (  # noqa: E402
     COLOR_CLASSES,
     COLOR_TO_IDX,
     SYMBOL_CLASSES,

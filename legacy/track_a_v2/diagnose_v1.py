@@ -13,11 +13,11 @@ from collections import Counter
 from pathlib import Path
 from typing import Any
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from phase1.report import normalize_card, normalize_color  # noqa: E402
+from legacy.phase1.report import normalize_card, normalize_color  # noqa: E402
 from uno_engine.cards import parse_card  # noqa: E402
 
 GOLD_ANN = ROOT / "data/annotations/annotations.jsonl"

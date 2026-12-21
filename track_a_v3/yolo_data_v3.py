@@ -24,9 +24,9 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageEnhance
 
 from track_a_v3 import schema_v1 as S
-from track_a.dataset_builder import CAPTURES_ROOT, ROOT, TRAIN_ROUNDS, VAL_ROUNDS
-from track_a_v2.top_data_v2 import extract_full_card_templates
-from track_a_v2.yolo_data_v2 import _group_by_image, _make_table_bg, make_synthetic_hand
+from legacy.track_a.dataset_builder import CAPTURES_ROOT, ROOT, TRAIN_ROUNDS, VAL_ROUNDS
+from legacy.track_a_v2.top_data_v2 import extract_full_card_templates
+from legacy.track_a_v2.yolo_data_v2 import _group_by_image, _make_table_bg, make_synthetic_hand
 from track_a_v3.top_data_v3 import (
     PROCEDURAL_SYMBOLS,
     STANDARD_COLORS,
