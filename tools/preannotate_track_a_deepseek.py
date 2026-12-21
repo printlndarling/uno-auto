@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import codecs
 import concurrent.futures
 import datetime as _dt
 import hashlib
@@ -188,34 +189,244 @@ def calc_costs(usage: dict | None) -> dict:
     }
 
 
+# Official-peak per-request reservation floor used by BudgetGuard once at
+# least one response has been observed.  Historical p95 is ~$0.00058; the
+# guard also tracks observed maxima with a safety factor at runtime.
+MIN_REQUEST_RESERVE_USD = 0.0006
+BUDGET_SAFETY_FACTOR = 1.25
+
+_SESSION_LOCAL = threading.local()
+
+
+def _build_http_session() -> requests.Session:
+    session = requests.Session()
+    session.trust_env = False
+    adapter = HTTPAdapter(max_retries=0)
+    session.mount("http://", adapter)
+    session.mount("https://", adapter)
+    return session
+
+
+def get_session() -> requests.Session:
+    """Return a reusable requests.Session local to the calling thread.
+
+    Each worker thread keeps one connection-pooled Session for all requests
+    instead of constructing and closing a Session per image.
+    """
+    session = getattr(_SESSION_LOCAL, "session", None)
+    if session is None:
+        session = _build_http_session()
+        _SESSION_LOCAL.session = session
+    return session
+
+
+def close_thread_session() -> None:
+    session = getattr(_SESSION_LOCAL, "session", None)
+    if session is not None:
+        try:
+            session.close()
+        finally:
+            _SESSION_LOCAL.session = None
+
+
+class BudgetGuard:
+    """Thread-safe soft budget guard with in-flight reservations.
+
+    The first request is serialized alone so its real cost becomes an
+    observation; later concurrent requests reserve ``max(floor,
+    observed_max * safety_factor)`` before starting.  Waiters re-check after
+    every completion instead of racing past the budget check.
+    """
+
+    def __init__(
+        self,
+        budget_usd: float,
+        *,
+        initial_spent: float = 0.0,
+        observed_max_usd: float = 0.0,
+        has_observation: bool = False,
+        floor_reserve_usd: float = MIN_REQUEST_RESERVE_USD,
+        safety_factor: float = BUDGET_SAFETY_FACTOR,
+    ) -> None:
+        self.budget_usd = float(budget_usd)
+        self.spent_usd = max(0.0, float(initial_spent))
+        self.observed_max_usd = max(0.0, float(observed_max_usd))
+        self.floor_reserve_usd = max(0.0, float(floor_reserve_usd))
+        self.safety_factor = max(1.0, float(safety_factor))
+        self._has_observation = bool(has_observation) or self.observed_max_usd > 0
+        self._inflight = 0
+        self.started = 0
+        self.soft_stopped = False
+        self._cond = threading.Condition()
+
+    def _reserve_usd(self) -> float:
+        return max(self.floor_reserve_usd, self.observed_max_usd * self.safety_factor)
+
+    def acquire(self) -> bool:
+        with self._cond:
+            while True:
+                if self.budget_usd <= 0 or self.spent_usd >= self.budget_usd:
+                    self.soft_stopped = True
+                    return False
+                if not self._has_observation:
+                    # Learn the first request's real cost before allowing
+                    # concurrent traffic; this prevents startup overshoot.
+                    if self._inflight == 0:
+                        self._inflight = 1
+                        self.started += 1
+                        return True
+                    self._cond.wait()
+                    continue
+                reserve = self._reserve_usd()
+                projected = self.spent_usd + (self._inflight + 1) * reserve
+                if projected <= self.budget_usd + 1e-12:
+                    self._inflight += 1
+                    self.started += 1
+                    return True
+                if self._inflight == 0:
+                    self.soft_stopped = True
+                    return False
+                self._cond.wait()
+
+    def release(self, actual_cost_usd: float) -> None:
+        cost = max(0.0, float(actual_cost_usd or 0.0))
+        with self._cond:
+            if self._inflight > 0:
+                self._inflight -= 1
+            self.spent_usd += cost
+            self._has_observation = True
+            if cost > self.observed_max_usd:
+                self.observed_max_usd = cost
+            self._cond.notify_all()
+
+
+class SSEStreamParser:
+    """Incremental SSE parser that timestamps the first text delta live."""
+
+    def __init__(self, t0: float, *, perf_counter_fn=None) -> None:
+        self.t0 = t0
+        self._perf_counter = perf_counter_fn or time.perf_counter
+        self._decoder = codecs.getincrementaldecoder("utf-8")("replace")
+        self._buf = ""
+        self._finished = False
+        self.content = ""
+        self.reasoning = ""
+        self.usage: dict = {}
+        self.raw_usage: dict = {}
+        self.error: str | None = None
+        self.finish_reason = ""
+        self.response_status = ""
+        self.model_returned = ""
+        self.response_id = ""
+        self.ttft_ms: float | None = None
+
+    def feed_bytes(self, chunk: bytes) -> None:
+        if chunk:
+            self._buf += self._decoder.decode(chunk)
+            self._drain(final=False)
+
+    def finish(self) -> tuple:
+        if not self._finished:
+            self._buf += self._decoder.decode(b"", final=True)
+            self._drain(final=True)
+            self._finished = True
+        finish_reason = self.finish_reason
+        if not finish_reason and self.response_status:
+            finish_reason = self.response_status
+        return (
+            self.content,
+            self.reasoning,
+            self.usage,
+            self.raw_usage,
+            self.error,
+            finish_reason,
+            self.response_status,
+            self.model_returned,
+            self.response_id,
+            self.ttft_ms,
+        )
+
+    def _drain(self, *, final: bool) -> None:
+        while True:
+            idx = self._buf.find("\n")
+            if idx < 0:
+                break
+            line = self._buf[:idx]
+            self._buf = self._buf[idx + 1:]
+            self._process_line(line)
+        if final and self._buf:
+            self._process_line(self._buf)
+            self._buf = ""
+
+    def _process_line(self, line: str) -> None:
+        s = line.strip()
+        if not s.startswith("data:"):
+            return
+        data = s[5:].strip()
+        if not data or data == "[DONE]":
+            return
+        try:
+            obj = json.loads(data)
+        except json.JSONDecodeError:
+            return
+        if not isinstance(obj, dict):
+            return
+        etype = obj.get("type")
+        resp = obj.get("response") if isinstance(obj.get("response"), dict) else None
+        if resp:
+            if resp.get("id"):
+                self.response_id = str(resp["id"])
+            if resp.get("model"):
+                self.model_returned = str(resp["model"])
+            if resp.get("status"):
+                self.response_status = str(resp["status"])
+            if resp.get("usage"):
+                self.raw_usage = resp["usage"] or {}
+                self.usage = normalize_usage(self.raw_usage)
+            if etype == "response.completed" and not self.content and isinstance(resp.get("output"), list):
+                texts = []
+                for item in resp.get("output") or []:
+                    if not isinstance(item, dict):
+                        continue
+                    for part in item.get("content") or []:
+                        if isinstance(part, dict) and part.get("type") == "output_text" and part.get("text"):
+                            texts.append(part["text"])
+                if texts:
+                    self.content = "".join(texts)
+        if etype == "response.output_text.delta":
+            c = obj.get("delta")
+            if isinstance(c, str) and c:
+                if self.ttft_ms is None:
+                    self.ttft_ms = round((self._perf_counter() - self.t0) * 1000.0, 2)
+                self.content += c
+        elif etype in ("response.reasoning_text.delta", "response.reasoning_summary_text.delta"):
+            c = obj.get("delta")
+            if isinstance(c, str) and c:
+                self.reasoning += c
+        elif etype == "error":
+            self.error = f"stream_error: {obj}"
+        elif etype == "response.failed":
+            self.error = f"response_failed: {resp.get('error') if resp else obj}"
+        elif etype == "response.incomplete":
+            self.finish_reason = "incomplete"
+
+
 def stream_one(image_id: str, image_bytes: bytes, *, api_key: str, raw_path: Path,
-               attempt: int) -> dict:
+               attempt: int, session: requests.Session | None = None) -> dict:
     raw_path.parent.mkdir(parents=True, exist_ok=True)
     payload = make_payload(image_bytes)
     headers = build_headers(api_key)
     t0 = time.perf_counter()
     started = now_iso()
     raw_buf = bytearray()
-    content = ""
-    reasoning = ""
-    usage = {}
-    raw_usage = {}
+    parser = SSEStreamParser(t0)
     http_status = None
     error = None
-    finish_reason = ""
-    response_status = ""
-    model_returned = ""
-    response_id = ""
     first_chunk_ms = None
-    ttft_ms = None
-
-    session = requests.Session()
-    session.trust_env = False
-    adapter = HTTPAdapter(max_retries=0)
-    session.mount("http://", adapter)
-    session.mount("https://", adapter)
+    resp = None
+    http_session = session if session is not None else get_session()
     try:
-        resp = session.post(BASE_URL + ENDPOINT, headers=headers, json=payload, stream=True, timeout=(15, 180))
+        resp = http_session.post(BASE_URL + ENDPOINT, headers=headers, json=payload, stream=True, timeout=(15, 180))
         http_status = resp.status_code
         if resp.status_code != 200:
             body = resp.content
@@ -228,17 +439,27 @@ def stream_one(image_id: str, image_bytes: bytes, *, api_key: str, raw_path: Pat
                 if first_chunk_ms is None:
                     first_chunk_ms = round((time.perf_counter() - t0) * 1000.0, 2)
                 raw_buf.extend(chunk)
-            # Re-parse all buffered SSE lines deterministically after reading.
-            content, reasoning, usage, raw_usage, error, finish_reason, response_status, model_returned, response_id, ttft_ms = parse_sse_bytes(raw_buf, t0)
-        resp.close()
+                parser.feed_bytes(chunk)
     except Exception as exc:
         error = f"{type(exc).__name__}: {exc}"
     finally:
-        session.close()
+        if resp is not None:
+            try:
+                resp.close()
+            except Exception:
+                pass
+    (content, reasoning, usage, raw_usage, parser_error, finish_reason,
+     response_status, model_returned, response_id, ttft_ms) = parser.finish()
+    if error is None and parser_error is not None:
+        error = parser_error
 
     raw_sha = hashlib.sha256(bytes(raw_buf)).hexdigest()
     raw_path.write_bytes(bytes(raw_buf))
     total_ms = round((time.perf_counter() - t0) * 1000.0, 2)
+    try:
+        raw_rel = raw_path.relative_to(ROOT).as_posix()
+    except ValueError:
+        raw_rel = str(raw_path)
     return {
         "image_id": image_id,
         "attempt": attempt,
@@ -257,7 +478,7 @@ def stream_one(image_id: str, image_bytes: bytes, *, api_key: str, raw_path: Pat
         "response_status": response_status,
         "model_returned": model_returned,
         "response_id": response_id,
-        "raw_path": raw_path.relative_to(ROOT).as_posix(),
+        "raw_path": raw_rel,
         "raw_sha256": raw_sha,
         "raw_bytes": len(raw_buf),
         **calc_costs(usage),
@@ -265,71 +486,10 @@ def stream_one(image_id: str, image_bytes: bytes, *, api_key: str, raw_path: Pat
 
 
 def parse_sse_bytes(raw_buf: bytearray, t0: float) -> tuple:
-    content = ""
-    reasoning = ""
-    usage = {}
-    raw_usage = {}
-    error = None
-    finish_reason = ""
-    response_status = ""
-    model_returned = ""
-    response_id = ""
-    ttft_ms = None
-    text = bytes(raw_buf).decode("utf-8", "replace")
-    for line in text.splitlines():
-        s = line.strip()
-        if not s.startswith("data:"):
-            continue
-        data = s[5:].strip()
-        if not data or data == "[DONE]":
-            continue
-        try:
-            obj = json.loads(data)
-        except Exception:
-            continue
-        if not isinstance(obj, dict):
-            continue
-        etype = obj.get("type")
-        resp = obj.get("response") if isinstance(obj.get("response"), dict) else None
-        if resp:
-            if resp.get("id"):
-                response_id = str(resp["id"])
-            if resp.get("model"):
-                model_returned = str(resp["model"])
-            if resp.get("status"):
-                response_status = str(resp["status"])
-            if resp.get("usage"):
-                raw_usage = resp["usage"] or {}
-                usage = normalize_usage(raw_usage)
-            if etype == "response.completed" and not content and isinstance(resp.get("output"), list):
-                texts = []
-                for item in resp.get("output") or []:
-                    if not isinstance(item, dict):
-                        continue
-                    for part in item.get("content") or []:
-                        if isinstance(part, dict) and part.get("type") == "output_text" and part.get("text"):
-                            texts.append(part["text"])
-                if texts:
-                    content = "".join(texts)
-        if etype == "response.output_text.delta":
-            c = obj.get("delta")
-            if isinstance(c, str) and c:
-                if ttft_ms is None:
-                    ttft_ms = round((time.perf_counter() - t0) * 1000.0, 2)
-                content += c
-        elif etype in ("response.reasoning_text.delta", "response.reasoning_summary_text.delta"):
-            c = obj.get("delta")
-            if isinstance(c, str) and c:
-                reasoning += c
-        elif etype == "error":
-            error = f"stream_error: {obj}"
-        elif etype == "response.failed":
-            error = f"response_failed: {resp.get('error') if resp else obj}"
-        elif etype == "response.incomplete":
-            finish_reason = "incomplete"
-    if not finish_reason and response_status:
-        finish_reason = response_status
-    return (content, reasoning, usage, raw_usage, error, finish_reason, response_status, model_returned, response_id, ttft_ms)
+    """Offline parser over already-buffered SSE bytes (kept for diagnostics)."""
+    parser = SSEStreamParser(t0)
+    parser.feed_bytes(bytes(raw_buf))
+    return parser.finish()
 
 
 def parse_model_json(content: str) -> tuple[dict | None, str | None]:
@@ -553,13 +713,20 @@ def main(argv: list[str] | None = None) -> int:
 
     api_key, auth_source = resolve_api_key()
     # Verify gateway reachability first (read-only GET; no billable call).
+    r = None
     try:
-        r = requests.get(BASE_URL + "/v1/models", headers=build_headers(api_key), timeout=10)
+        r = get_session().get(BASE_URL + "/v1/models", headers=build_headers(api_key), timeout=10)
         models_info = {"status": r.status_code}
         if r.status_code == 200:
             models_info["model_count"] = len((r.json() or {}).get("data") or [])
     except Exception as exc:
         raise SystemExit(f"gateway unreachable: {type(exc).__name__}: {exc}")
+    finally:
+        if r is not None:
+            try:
+                r.close()
+            except Exception:
+                pass
 
     metadata = {
         "run_id": RUN_ID,
@@ -592,8 +759,15 @@ def main(argv: list[str] | None = None) -> int:
 
     existing = load_jsonl(req_path)
     completed_ids = {r["image_id"] for r in existing if r.get("status") == "completed"}
-    total_official = sum(float(r.get("official_peak_cost_usd") or 0) for r in existing)
+    existing_costs = [float(r.get("official_peak_cost_usd") or 0) for r in existing]
+    total_official = sum(existing_costs)
     total_gateway = sum(float(r.get("gateway_cost_usd") or 0) for r in existing)
+    budget_guard = BudgetGuard(
+        args.budget_usd,
+        initial_spent=total_official,
+        observed_max_usd=max(existing_costs, default=0.0),
+        has_observation=bool(existing),
+    )
 
     wanted_ids = [str(m.get("capture_id")) for m in manifest]
     if args.only:
@@ -608,9 +782,12 @@ def main(argv: list[str] | None = None) -> int:
 
     # Worker: one request per image, parse/validate, append log. Retries handled inside worker.
     results_lock = threading.Lock()
+    budget_stop_reported = False
 
     def work(image_id: str) -> dict | None:
-        nonlocal total_official, total_gateway
+        nonlocal total_official, total_gateway, budget_stop_reported
+        if budget_guard.soft_stopped:
+            return None
         m = next((x for x in manifest if x.get("capture_id") == image_id), None)
         if m is None:
             return {"image_id": image_id, "status": "unknown_image"}
@@ -619,35 +796,39 @@ def main(argv: list[str] | None = None) -> int:
         image_sha = hashlib.sha256(image_bytes).hexdigest()
         last_row = None
         for attempt in range(1, max(1, args.max_attempts) + 1):
-            with results_lock:
-                if total_official >= args.budget_usd:
-                    print(f"[prelabel] budget soft stop reached official=${total_official:.4f}", flush=True)
-                    return None
+            if not budget_guard.acquire():
+                with results_lock:
+                    if not budget_stop_reported:
+                        budget_stop_reported = True
+                        print(f"[prelabel] budget soft stop reached official=${total_official:.4f}", flush=True)
+                return None
             raw_path = raw_dir / f"{image_id}.sse" if attempt == 1 else raw_dir / f"{image_id}.a{attempt}.sse"
-            res = stream_one(image_id, image_bytes, api_key=api_key, raw_path=raw_path, attempt=attempt)
-            parsed, parse_err = parse_model_json(res.get("content", ""))
-            if res.get("error") is None and parse_err:
-                res["error"] = parse_err
-            if res.get("error") is not None and "," in str(res.get("error", "")):
-                pass
-            status = "completed" if (res.get("http_status") == 200 and not res.get("error") and parsed is not None) else "error"
-            row = {
-                "image_id": image_id,
-                "round_id": m.get("round_id"),
-                "burst_id": m.get("burst_id"),
-                "frame_idx": m.get("frame_idx"),
-                "image_path": m["path"],
-                "image_sha256": image_sha,
-                "image_bytes": len(image_bytes),
-                "status": status,
-                **res,
-                "parsed": parsed,
-                "parse_error": parse_err,
-            }
-            append_jsonl(req_path, row, results_lock)
-            with results_lock:
-                total_official += float(res.get("official_peak_cost_usd") or 0)
-                total_gateway += float(res.get("gateway_cost_usd") or 0)
+            res = None
+            try:
+                res = stream_one(image_id, image_bytes, api_key=api_key, raw_path=raw_path, attempt=attempt)
+                parsed, parse_err = parse_model_json(res.get("content", ""))
+                if res.get("error") is None and parse_err:
+                    res["error"] = parse_err
+                status = "completed" if (res.get("http_status") == 200 and not res.get("error") and parsed is not None) else "error"
+                row = {
+                    "image_id": image_id,
+                    "round_id": m.get("round_id"),
+                    "burst_id": m.get("burst_id"),
+                    "frame_idx": m.get("frame_idx"),
+                    "image_path": m["path"],
+                    "image_sha256": image_sha,
+                    "image_bytes": len(image_bytes),
+                    "status": status,
+                    **res,
+                    "parsed": parsed,
+                    "parse_error": parse_err,
+                }
+                append_jsonl(req_path, row, results_lock)
+                with results_lock:
+                    total_official += float(res.get("official_peak_cost_usd") or 0)
+                    total_gateway += float(res.get("gateway_cost_usd") or 0)
+            finally:
+                budget_guard.release(float((res or {}).get("official_peak_cost_usd") or 0))
             last_row = row
             if status == "completed":
                 print(f"[prelabel] {image_id} ok {res.get('total_ms')}ms out={len(res.get('content',''))} "
