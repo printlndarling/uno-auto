@@ -1474,7 +1474,7 @@ def generate_report(agg: dict, dedup: dict, debounce: dict, selection: dict, dra
     L.append(f"- 建议 round 级 split（由 `schema_v1.assign_round_splits(seed='track_a_v1')` 确定性生成，同一 round/burst 不跨 split）：`{split_plan}`。")
     L.append("")
     L.append(f"- 预标注草稿: `{draft_info['path']}`（{draft_info['n_records']} 条）。"
-             f"- `annotated_by` 全为 `draft_model`，`draft_source=vision_gate`；未写入 `data/annotations_track_a_v1.jsonl`（该 GT 文件仍为空占位）。")
+             f"- `annotated_by` 全为 `draft_model`，`draft_source=vision_gate`；未写入人类 GT 标注文件。")
     L.append(f"- 每条草稿预填字段: `effective_color`、`ui_state`（由 vision_gate scene/flags 映射）、`top_card.top_card_box`（vision_gate 固定 top_card ROI，动画/round_end 为 null）、"
              f"`hand_slots`（visible_box/clickable_box/visible_width_px，来自冻结 hand_slot_cv_spike）、`hand_count`（预测槽数）；"
              f"牌面 `color/symbol` 全部留 `UNKNOWN` 待人工/后续预标注；`hand_cards_complete=false`。")
@@ -1482,7 +1482,7 @@ def generate_report(agg: dict, dedup: dict, debounce: dict, selection: dict, dra
              f"`annotate_track_a.load_drafts_file` 载入={draft_info['annotate_loaded']}；工具预览加载={draft_info['annotate_smoke']}。")
     L.append("- 浏览器复核一键命令：")
     L.append("```bash")
-    L.append("python3 tools/annotate_track_a.py --annotations data/annotations_track_a_v1.jsonl --captures data/captures_track_a_v1 --draft runs/m1_triage_20261218/draft_cv_v1.jsonl --no-auto-draft")
+    L.append("python3 tools/annotate_track_a.py --annotations path/to/annotations.jsonl --captures data/captures_track_a_v1 --draft runs/m1_triage_20261218/draft_cv_v1.jsonl --no-auto-draft")
     L.append("# 打开 http://127.0.0.1:8765  (若希望额外加载自动 vision_gate 草稿可去掉 --no-auto-draft；本 draft 已含 vision_gate 字段)")
     L.append("```")
     L.append("")

@@ -2,12 +2,13 @@
 """Offline zero-leakage evaluation for Track A v2 (Gold-43 + r02 + Route A/B).
 
 Reads frozen gold/screenshots/r02 silver/frozen models read-only.
-Writes ONLY under --out-dir (default runs/track_a_v2_eval_20261218).
+Writes ONLY under --out-dir (default runs/eval_track_a_v2, overridable by TRACK_A_V2_EVAL_DIR).
 """
 from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 import time
 from collections import Counter
@@ -44,7 +45,7 @@ from tools.eval_track_a_v1 import (
 )
 from track_a_v2.diagnose_v1 import parse_label
 
-V2_DIR = ROOT / "runs/track_a_v2_eval_20261218"
+V2_DIR = Path(os.environ["TRACK_A_V2_EVAL_DIR"]) if os.environ.get("TRACK_A_V2_EVAL_DIR") else (ROOT / "runs/eval_track_a_v2")
 TRAIN_DIR = ROOT / "runs/track_a_v2_train_20261218"
 DEFAULT_CKPTS = {
     "hand_color_ckpt": TRAIN_DIR / "hand_v2/checkpoints/hand_color_best.pt",
@@ -785,7 +786,7 @@ def render_report(summary: dict) -> str:
     md.append(f"- 对照 Route A benchmark：compute_total {_ms(benchA['stages']['compute_total'])}，with_decode {_ms(benchA['stages']['total_with_decode'])}；Route B：compute_total {_ms(benchB['stages']['compute_total'])}，with_decode {_ms(benchB['stages']['total_with_decode'])}。")
     md.append("")
 
-    md.append("## 5. 新错误样例拼图（`runs/track_a_v2_eval_20261218/error_sheets/`）")
+    md.append("## 5. 新错误样例拼图（`error_sheets/`）")
     md.append("")
     for s in summary["sheets"]:
         md.append(f"- `{s['path']}`（{s['n_cards']} 格）")
@@ -800,7 +801,7 @@ def render_report(summary: dict) -> str:
     md.append("## 7. 测试与最终审计")
     md.append("")
     md.append("- pytest（venv Python 3.14.4 + pytest 9.2.0；`venv/bin/python -m pytest -q tests`）：**174 passed**（含新增 `tests/test_track_a_v2.py` 16 passed）。pytest 为运行全仓测试在项目 venv 中新装。")
-    md.append(f"- Gold-43 标注 SHA256：`{summary['metadata']['gold_sha_before']}`（评测前后一致={summary['metadata']['gold_unchanged']}）；`data/annotations_track_a_v1.jsonl` 仍为 0 字节。")
+    md.append(f"- Gold-43 标注 SHA256：`{summary['metadata']['gold_sha_before']}`（评测前后一致={summary['metadata']['gold_unchanged']}）；未写入人类 GT 标注文件。")
     md.append("- 任务窗口内仅新增/写入 `track_a_v2/`、`tools/eval_track_a_v2.py`、`tests/test_track_a_v2.py`、`runs/track_a_v2_train_20261218/`、`runs/track_a_v2_eval_20261218/`；冻结截图、协议、历史 `runs/` 与既有报告未改动；未启动游戏、未操作桌面、未调用付费 API。")
     return "\n".join(md) + "\n"
 
@@ -993,7 +994,7 @@ def main(argv: list[str] | None = None) -> int:
             "route_selection_keys": {"A": list(sel_key("A")), "B": list(sel_key("B"))},
             "checkpoints": {k: str(v) for k, v in ckpts.items()},
         },
-        "v1_error_attribution_path": "runs/track_a_v2_eval_20261218/v1_error_attribution.json",
+        "v1_error_attribution_path": str((out_dir / "v1_error_attribution.json").relative_to(ROOT)) if out_dir.is_relative_to(ROOT) else str(out_dir / "v1_error_attribution.json"),
         "training": {"hand_v2": hand_train, "top_v2": top_train, "yolo": yolo_train},
         "gold": {"routeA": gold_scores["A"], "routeB": gold_scores["B"]},
         "r02": {"routeA": r02_summ["A"], "routeB": r02_summ["B"], "route_ab_count_agreement": route_ab},

@@ -1,6 +1,6 @@
 """Frozen Track A dataset schema v1 (decoupled cards, boxes, UI state, split safety).
 
-Dataset file: `data/annotations_track_a_v1.jsonl` (one JSON record per line).
+Dataset file: caller-supplied JSONL path (one JSON record per line).
 This module is dependency-free (stdlib only) so it can be imported by the
 annotation server, CLI split checker and pytest alike.
 

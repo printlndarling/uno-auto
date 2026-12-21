@@ -37,12 +37,10 @@ def _load_tool(name: str, rel: str):
 # ---------------------------------------------------------------------------
 # Frozen red lines
 # ---------------------------------------------------------------------------
-def test_frozen_gold_sha_and_empty_v1_annotation_stub():
+def test_frozen_gold_sha():
     p = ROOT / "data/annotations/annotations.jsonl"
     h = hashlib.sha256(p.read_bytes()).hexdigest()
     assert h == EXPECTED_GOLD_SHA
-    stub = ROOT / "data/annotations_track_a_v1.jsonl"
-    assert stub.exists() and stub.stat().st_size == 0
 
 
 # ---------------------------------------------------------------------------

@@ -2,11 +2,12 @@
 """Read-only error attribution for Track A v1 predictions (Gold-43 + r02).
 
 Reads existing v1 eval predictions and frozen annotations (never writes them),
-writes a diagnostic JSON/Markdown under runs/track_a_v2_eval_20261218/.
+writes a diagnostic JSON/Markdown under TRACK_A_V2_EVAL_DIR (default runs/eval_track_a_v2/).
 """
 from __future__ import annotations
 
 import json
+import os
 import sys
 from collections import Counter
 from pathlib import Path
@@ -22,7 +23,7 @@ from uno_engine.cards import parse_card  # noqa: E402
 GOLD_ANN = ROOT / "data/annotations/annotations.jsonl"
 V1_GOLD_PRED = ROOT / "runs/track_a_v1_eval_20261218/predictions_gold43.jsonl"
 V1_R02_PRED = ROOT / "runs/track_a_v1_eval_20261218/predictions_r02.jsonl"
-OUT_DIR = ROOT / "runs/track_a_v2_eval_20261218"
+OUT_DIR = Path(os.environ["TRACK_A_V2_EVAL_DIR"]) if os.environ.get("TRACK_A_V2_EVAL_DIR") else (ROOT / "runs/eval_track_a_v2")
 
 _COLOR_MAP = {"R": "R", "Y": "Y", "G": "G", "B": "B", None: "WILD"}
 

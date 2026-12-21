@@ -3,9 +3,11 @@
 
 Usage:
   python3 tools/annotate_track_a.py \
-      --annotations data/annotations_track_a_v1.jsonl \
-      --captures data/captures_track_a_v1 \
+      --annotations path/to/annotations.jsonl \
+      --captures path/to/captures_root \
       [--draft draft_model.jsonl] [--port 8765]
+
+``--annotations`` is required (or set ``TRACK_A_ANNOTATIONS``); no default GT path is assumed.
 
 Then open http://127.0.0.1:8765 in a browser.
 
@@ -27,6 +29,7 @@ import copy
 import datetime as _dt
 import json
 import mimetypes
+import os
 import sys
 import threading
 import traceback
@@ -41,7 +44,7 @@ if str(ROOT) not in sys.path:
 
 from track_a import schema_v1 as S  # noqa: E402
 
-DEFAULT_ANNOTATIONS = ROOT / "data" / "annotations_track_a_v1.jsonl"
+DEFAULT_ANNOTATIONS: Path | None = None
 DEFAULT_CAPTURES = ROOT / "data" / "captures_track_a_v1"
 
 
@@ -524,6 +527,8 @@ class AppState:
         draft_path: str | Path | None = None,
         auto_draft: bool = True,
     ):
+        if annotations_path is None:
+            raise ValueError("annotations_path is required (pass --annotations or set TRACK_A_ANNOTATIONS)")
         self.annotations_path = Path(annotations_path)
         self.captures_dir = Path(captures_dir)
         self.draft_path = Path(draft_path) if draft_path else None
@@ -1663,8 +1668,9 @@ def make_server(
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--annotations", type=Path, default=DEFAULT_ANNOTATIONS,
-                    help="Track A v1 GT JSONL (default data/annotations_track_a_v1.jsonl)")
+    env_ann = os.environ.get("TRACK_A_ANNOTATIONS")
+    ap.add_argument("--annotations", type=Path, default=Path(env_ann) if env_ann else None,
+                    help="Track A v1 GT JSONL (required; or set TRACK_A_ANNOTATIONS)")
     ap.add_argument("--captures", type=Path, default=DEFAULT_CAPTURES,
                     help="Capture root containing manifest.jsonl + frames/ (default data/captures_track_a_v1)")
     ap.add_argument("--draft", type=Path, default=None,
@@ -1674,6 +1680,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--port", type=int, default=8765)
     args = ap.parse_args(argv)
+    if args.annotations is None:
+        ap.error("--annotations is required (or set TRACK_A_ANNOTATIONS)")
     httpd = make_server(
         host=args.host, port=args.port,
         annotations_path=args.annotations, captures_dir=args.captures,

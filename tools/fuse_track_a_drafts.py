@@ -14,7 +14,7 @@ Outputs (new independent run directory, default runs/m1_fused_draft_20261218):
   * summary.json, run_metadata.json, REPORT.md
 
 Frozen rules / red lines:
-  * never write data/annotations_track_a_v1.jsonl (human GT);
+  * never write the human GT annotations file (guard only if TRACK_A_GT is configured);
   * never modify data/annotations/annotations.jsonl (frozen old dataset);
   * never modify source captures, vision_gate thresholds or hand CV thresholds;
   * every generated draft row is annotated_by="draft_model", human_confirmed=false.
@@ -28,6 +28,7 @@ import copy
 import datetime as _dt
 import hashlib
 import json
+import os
 import os
 import sys
 import threading
@@ -56,7 +57,7 @@ DS_DIR = ROOT / "runs" / "m1_deepseek_full_20261218"
 DS_DRAFT = DS_DIR / "draft_deepseek_full_v1.jsonl"
 CAPTURES = ROOT / "data" / "captures_track_a_v1"
 FROZEN_ANN = ROOT / "data" / "annotations" / "annotations.jsonl"
-TRACK_A_GT = ROOT / "data" / "annotations_track_a_v1.jsonl"
+TRACK_A_GT = Path(os.environ["TRACK_A_GT"]) if os.environ.get("TRACK_A_GT") else None
 EXPECTED_FROZEN_SHA = "90109a839506c956f6da5ba32781ca9ef246a0d7196fe1708819b753cc8ee2e3"
 
 EXPECTED_ROUND_SPLITS = {
@@ -1209,8 +1210,8 @@ def validate_records(records: list[dict], *, name: str) -> dict:
     }
 
 
-def status_snapshot(path: Path) -> dict:
-    if not path.exists():
+def status_snapshot(path: Path | None) -> dict:
+    if path is None or not path.exists():
         return {"exists": False, "size": 0, "sha256": None}
     b = path.read_bytes()
     return {"exists": True, "size": len(b), "sha256": sha256_bytes(b)}
@@ -1229,7 +1230,7 @@ def write_report(run_dir: Path, summary: dict) -> None:
     L.append(f"- 冻结红线：`data/annotations/annotations.jsonl` 前后一致 = "
              f"`{str(summary['run_metadata']['frozen_annotations_unchanged']).lower()}`，"
              f"SHA256 `{fs['frozen_annotations_sha256']}`")
-    L.append(f"- `data/annotations_track_a_v1.jsonl` 未被写入：{summary['run_metadata']['track_a_gt_unchanged']} "
+    L.append(f"- 人类 GT 标注文件未被写入：{summary['run_metadata']['track_a_gt_unchanged']} "
              f"（运行前 {summary['run_metadata']['track_a_gt_before']}；运行后 {summary['run_metadata']['track_a_gt_after']}）")
     L.append("- 所有草稿记录：`annotated_by=\"draft_model\"`、`human_confirmed=false`、`annotated_at=null`、`draft_source=\"other\"`（融合源写入 `draft_meta.fusion`）。")
     L.append("")
@@ -1285,14 +1286,14 @@ def write_report(run_dir: Path, summary: dict) -> None:
     L.append("```bash")
     L.append("cd /home/darling/projects/uno-auto")
     L.append("python3 tools/annotate_track_a.py --draft runs/m1_fused_draft_20261218/draft_fused_priority_v1.jsonl --no-auto-draft --port 8765")
-    L.append("# 浏览器打开 http://127.0.0.1:8765 （优先队列按 rank 排序；核对确认时写入 data/annotations_track_a_v1.jsonl，草稿本身不会自动写入）")
+    L.append("# 浏览器打开 http://127.0.0.1:8765 （优先队列按 rank 排序；核对确认时写入 --annotations 指定的 GT 文件，草稿本身不会自动写入）")
     L.append("```")
     L.append("")
     L.append("## 6. SHA256 核对")
     L.append("")
     L.append("```bash")
     L.append(f"sha256sum data/annotations/annotations.jsonl   # 期望 {EXPECTED_FROZEN_SHA}")
-    L.append(f"sha256sum data/annotations_track_a_v1.jsonl   # 本轮不得被草稿写入（当前：{summary['run_metadata']['track_a_gt_after']['size']} bytes）")
+    L.append(f"# 本轮不得被草稿写入人类 GT（当前：{summary['run_metadata']['track_a_gt_after']['size']} bytes）")
     L.append(f"sha256sum runs/{RUN_ID}/draft_fused_all_518_v1.jsonl   # {summary['outputs']['draft_fused_all_518_v1']['sha256']}")
     L.append(f"sha256sum runs/{RUN_ID}/draft_fused_priority_v1.jsonl  # {summary['outputs']['draft_fused_priority_v1']['sha256']}")
     L.append("```")
@@ -1390,7 +1391,7 @@ def main(argv: list[str] | None = None) -> int:
     if after_frozen != before_frozen:
         raise SystemExit("frozen annotations.jsonl changed during run")
     if after_gt != before_gt:
-        raise SystemExit("data/annotations_track_a_v1.jsonl changed during run (must never be written by drafts)")
+        raise SystemExit("human GT annotations changed during run (must never be written by drafts)")
 
     metadata = {
         "run_id": RUN_ID,

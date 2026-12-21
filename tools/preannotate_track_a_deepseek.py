@@ -6,7 +6,7 @@ frame once to the Responses API with thinking disabled, and writes:
   * runs/m1_deepseek_full_20261218/requests.jsonl  (per-request audit log)
   * runs/m1_deepseek_full_20261218/raw/*.sse       (raw streamed responses)
   * runs/m1_deepseek_full_20261218/draft_deepseek_full_v1.jsonl (schema-valid
-    draft_model records; NEVER written to data/annotations_track_a_v1.jsonl)
+    draft_model records; NEVER written to human GT annotations)
   * runs/m1_deepseek_full_20261218/run_metadata.json / summary.json
 
 The script is resumable: completed image_ids in requests.jsonl are skipped.

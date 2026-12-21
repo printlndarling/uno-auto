@@ -2,16 +2,18 @@
 """Validate Track A v1 annotations + round/burst split anti-leak check.
 
 Usage:
-  python3 tools/check_track_a_split.py                      # check default GT file
-  python3 tools/check_track_a_split.py --annotations data/annotations_track_a_v1.jsonl \
-      --manifest data/captures_track_a_v1/manifest.jsonl
-  python3 tools/check_track_a_split.py --propose-splits      # dry-run deterministic mapping
+  python3 tools/check_track_a_split.py --annotations path/to/annotations.jsonl \
+      [--manifest path/to/manifest.jsonl]
+  python3 tools/check_track_a_split.py --annotations path/to/annotations.jsonl --propose-splits
+
+``--annotations`` is required (or set ``TRACK_A_ANNOTATIONS``); no default GT path is assumed.
 Exit code 0 if no errors (and no leaks), 1 otherwise.
 """
 from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -21,8 +23,6 @@ if str(ROOT) not in sys.path:
 
 from track_a import schema_v1 as S  # noqa: E402
 
-DEFAULT_ANNOTATIONS = ROOT / "data" / "annotations_track_a_v1.jsonl"
-DEFAULT_MANIFEST = ROOT / "data" / "captures_track_a_v1" / "manifest.jsonl"
 
 
 def run_check(annotations_path: Path, manifest_path: Path | None, *, schema: bool = True, quiet: bool = False) -> int:
@@ -72,13 +72,18 @@ def propose(annotations_path: Path, manifest_path: Path | None, *, apply: bool =
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--annotations", type=Path, default=DEFAULT_ANNOTATIONS)
-    ap.add_argument("--manifest", type=Path, default=DEFAULT_MANIFEST)
+    env_ann = os.environ.get("TRACK_A_ANNOTATIONS")
+    ap.add_argument("--annotations", type=Path, default=Path(env_ann) if env_ann else None,
+                    help="Track A GT JSONL (required; or set TRACK_A_ANNOTATIONS)")
+    ap.add_argument("--manifest", type=Path, default=None,
+                    help="optional capture manifest JSONL for split-leak checks")
     ap.add_argument("--no-schema", action="store_true", help="skip per-record schema validation, only split leak check")
     ap.add_argument("--propose-splits", action="store_true", help="print deterministic round->split mapping")
     ap.add_argument("--apply-splits", action="store_true", help="write proposed splits into human records (offline)")
     ap.add_argument("--seed", default="track_a_v1")
     args = ap.parse_args(argv)
+    if args.annotations is None:
+        ap.error("--annotations is required (or set TRACK_A_ANNOTATIONS)")
     if args.propose_splits or args.apply_splits:
         return propose(args.annotations, args.manifest, apply=args.apply_splits, seed=args.seed)
     return run_check(args.annotations, args.manifest, schema=not args.no_schema)

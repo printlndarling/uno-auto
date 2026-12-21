@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 import time
 from collections import Counter
@@ -44,8 +45,8 @@ from tools.eval_track_a_v2 import (
     evaluate_r02_route,
 )
 
-V3_EVAL_DIR = ROOT / "runs/track_a_v3_eval_20261218"
-V2_EVAL_DIR = ROOT / "runs/track_a_v2_eval_20261218"
+V3_EVAL_DIR = Path(os.environ["TRACK_A_V3_EVAL_DIR"]) if os.environ.get("TRACK_A_V3_EVAL_DIR") else (ROOT / "runs/eval_track_a_v3")
+V2_EVAL_DIR = Path(os.environ["TRACK_A_V2_EVAL_DIR"]) if os.environ.get("TRACK_A_V2_EVAL_DIR") else None
 V2_TRAIN_DIR = ROOT / "runs/track_a_v2_train_20261218"
 V3_TRAIN_DIR = ROOT / "runs/track_a_v3_train_20261218"
 DEFAULT_CKPTS = {
@@ -366,7 +367,39 @@ def _ms_val(v: dict | None) -> str:
     return f"{v['p50_ms']:.1f}/{v['p95_ms']:.1f}/{v['p99_ms']:.1f}"
 
 
+def _render_report_no_baseline(summary: dict) -> str:
+    g = summary["gold"]["routeB"]
+    r = summary["r02"]["routeB"]
+    b = summary["benchmark"]["chosen"]
+    lines = [
+        "# Track A v3 评测报告（离线零泄漏，Gold-43 + r02）",
+        "",
+        f"- 生成时间：{summary['metadata']['timestamp']}",
+        f"- 顶牌裁剪方案：`{summary['metadata']['chosen_top_crop_mode']}`（{summary['metadata']['selection_reason']}）",
+        f"- Gold SHA256 前后一致：`{summary['metadata']['gold_unchanged']}` (`{summary['metadata']['gold_sha_after']}`)",
+        "- v2 基线目录未提供（可设置 `TRACK_A_V2_EVAL_DIR` 后重跑以生成对比报告）。",
+        "",
+        "## 1. Gold-43（v3 Route B）",
+        "",
+        f"- Top strict: {pct(g['top_card']['accuracy'])} ({g['top_card']['correct']}/{g['top_card']['n']})",
+        f"- Key hand exact: {pct(g['key_hand_cards_exact']['accuracy'])} ({g['key_hand_cards_exact']['correct']}/{g['key_hand_cards_exact']['n']})",
+        f"- Action: {pct(g['action_type']['accuracy'])} ({g['action_type']['correct']}/{g['action_type']['n']})",
+        f"- Effective color: {pct(g['effective_color']['accuracy'])} ({g['effective_color']['correct']}/{g['effective_color']['n']})",
+        "",
+        "## 2. r02（v3 Route B vs fused/DS silver）",
+        "",
+        f"- Hand count all: {_fmt_rate(r['hand_count_vs_ds_silver'])}",
+        f"- Hand count DS>=7 wide: {_fmt_rate(r['hand_count_vs_ds_silver']['ds_ge7_wide'])}",
+        f"- Top card vs fused silver: {_fmt_rate(r['top_card_vs_fused_silver'])}",
+        f"- compute P50/P95/P99 ms: {_ms_val(b.get('stages', {}).get('compute_total'))}",
+        f"- budget pass compute<100ms / VRAM<200MB: {b.get('compute_p95_under_100ms')} / {b.get('vram_under_200mb')}",
+    ]
+    return "\n".join(lines) + "\n"
+
+
 def render_report(summary: dict) -> str:
+    if not summary.get("v2_baseline"):
+        return _render_report_no_baseline(summary)
     v2g = summary["v2_baseline"]["gold"]
     v2r = summary["v2_baseline"]["r02"]
     v3g = summary["gold"]["routeB"]
@@ -557,10 +590,10 @@ def main(argv: list[str] | None = None) -> int:
         bench = benchmark_route_v3(pred, sources, "B", out_dir / "latency_vram_benchmark_routeB.json", n_runs=args.n_runs)
     (out_dir / "latency_vram_benchmark.json").write_text(json.dumps(bench, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    # r02 top diff vs v2
-    v2_r02_path = V2_EVAL_DIR / "predictions_r02_routeB.jsonl"
+    # r02 top diff vs v2 (optional baseline directory)
+    v2_r02_path = (V2_EVAL_DIR / "predictions_r02_routeB.jsonl") if V2_EVAL_DIR is not None else None
     diff = None
-    if v2_r02_path.exists():
+    if v2_r02_path is not None and v2_r02_path.exists():
         v2_rows = {json.loads(l)["image_id"]: json.loads(l) for l in v2_r02_path.read_text(encoding="utf-8").splitlines() if l.strip()}
         fixed = regressed = still_wrong = both_right = 0
         for r in r02_rows:
@@ -579,13 +612,17 @@ def main(argv: list[str] | None = None) -> int:
         diff = {"fixed": fixed, "regressed": regressed, "still_wrong": still_wrong, "both_right": both_right}
     print(f"[diff] v3 top vs v2 on r02: {diff}", flush=True)
 
-    # v2 baseline summary
-    v2_sum = json.loads((V2_EVAL_DIR / "summary.json").read_text(encoding="utf-8"))
-    v2_baseline = {
-        "gold": v2_sum["gold"]["routeB"],
-        "r02": v2_sum["r02"]["routeB"],
-        "benchmark": v2_sum["benchmark"]["chosen"],
-    }
+    # v2 baseline summary (optional; set TRACK_A_V2_EVAL_DIR to include it)
+    v2_baseline = None
+    if V2_EVAL_DIR is not None and (V2_EVAL_DIR / "summary.json").exists():
+        v2_sum = json.loads((V2_EVAL_DIR / "summary.json").read_text(encoding="utf-8"))
+        v2_baseline = {
+            "gold": v2_sum["gold"]["routeB"],
+            "r02": v2_sum["r02"]["routeB"],
+            "benchmark": v2_sum["benchmark"]["chosen"],
+        }
+    else:
+        print("[baseline] v2 baseline not available (set TRACK_A_V2_EVAL_DIR to include comparison)", flush=True)
 
     # Training summaries
     top_s = json.loads((V3_TRAIN_DIR / "top_v3/top_v3_summary.json").read_text(encoding="utf-8"))
