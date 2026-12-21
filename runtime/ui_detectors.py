@@ -95,6 +95,19 @@ def _load_gray_template(path_str: str, scale: float = 1.0) -> np.ndarray | None:
         return None
 
 
+@lru_cache(maxsize=16)
+def _load_bgr_template(path_str: str) -> np.ndarray | None:
+    """Load and cache a BGR template once in memory for hot-path matching."""
+    p = Path(path_str)
+    if not p.exists():
+        return None
+    try:
+        img = cv2.imread(str(p), cv2.IMREAD_COLOR)
+        return img if img is not None else None
+    except Exception:
+        return None
+
+
 def _match_gray_template(
     path: Path,
     gray: np.ndarray,
@@ -300,21 +313,19 @@ def validate_result_leaderboard(rgb: np.ndarray) -> dict[str, Any]:
     bgr = cv2.cvtColor(arr, cv2.COLOR_RGB2BGR)
 
     def _match_tpl(path: Path, roi: tuple[int, int, int, int] | None = None) -> float:
-        if not path.exists():
+        tpl_bgr = _load_bgr_template(str(path))
+        if tpl_bgr is None:
+            return 0.0
+        src = bgr
+        if roi is not None:
+            x0, y0, x1, y1 = roi
+            src = bgr[y0:y1, x0:x1]
+        if src.size == 0 or tpl_bgr.shape[0] > src.shape[0] or tpl_bgr.shape[1] > src.shape[1]:
             return 0.0
         try:
-            tpl_bgr = cv2.imread(str(path))
-            if tpl_bgr is None:
-                return 0.0
-            src = bgr
-            if roi is not None:
-                x0, y0, x1, y1 = roi
-                src = bgr[y0:y1, x0:x1]
-            if tpl_bgr.shape[0] <= src.shape[0] and tpl_bgr.shape[1] <= src.shape[1]:
-                return float(cv2.matchTemplate(src, tpl_bgr, cv2.TM_CCOEFF_NORMED).max())
+            return float(cv2.matchTemplate(src, tpl_bgr, cv2.TM_CCOEFF_NORMED).max())
         except Exception:
             return 0.0
-        return 0.0
 
     # Victory splash (胜利 + 170 ribbon + 点击跳过): dark full-screen overlay,
     # yellow logo text and green ribbon/button region.  Short-circuit template
