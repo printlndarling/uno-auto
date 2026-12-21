@@ -29,6 +29,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import logging
 import signal
 import sys
 import threading
@@ -71,6 +72,8 @@ from tools.shadow_mode_waydroid import (
     save_annotated_image,
 )
 from uno_engine.cards import parse_card
+
+logger = logging.getLogger(__name__)
 
 MODES = ("dry-run", "supervised", "auto")
 ACTIONABLE_KINDS = {
@@ -300,7 +303,8 @@ def _color_cn(c: Any) -> str:
 def _ts_hms(iso_ts: str) -> str:
     try:
         return str(iso_ts)[11:19] if len(str(iso_ts)) >= 19 else time.strftime("%H:%M:%S")
-    except Exception:
+    except (TypeError, ValueError, IndexError) as exc:
+        logger.debug("timestamp parse failed for %r: %s", iso_ts, exc)
         return time.strftime("%H:%M:%S")
 
 
@@ -758,7 +762,8 @@ def run_agent(
         try:
             _lobby_verified = bool(_btn_chk("lobby_start_btn"))
             _continue_verified = bool(_btn_chk("leaderboard_continue_btn"))
-        except Exception:
+        except Exception as exc:
+            logger.warning("button verification probe failed: %s", exc)
             _lobby_verified = None
             _continue_verified = None
     lifecycle = (
@@ -845,8 +850,8 @@ def run_agent(
             return
         try:
             archive.append_event(ev)
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.warning("failed to append event to archive: %s", exc)
 
     def _write_decision_trace(
         p_res: dict, result: Any, planned_text: str, row_ts: str, fi: int, tim: dict
@@ -904,8 +909,8 @@ def run_agent(
         }
         try:
             archive.append_decision(row)
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.warning("failed to append decision trace: %s", exc)
 
     def _finalize_current(fi: int, ts: str) -> dict[str, Any] | None:
         if archive.current is None:
@@ -920,8 +925,8 @@ def run_agent(
                 "settlement": archive.current.get("settlement"),
                 "card_counter": (archive.current.get("settlement") or {}).get("card_counter"),
             })
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.warning("failed to append MATCH_ENDED event: %s", exc)
         rec = archive.finalize_match(
             end_frame_idx=fi,
             end_ts=ts,
@@ -938,7 +943,8 @@ def run_agent(
             return
         try:
             archive.append_tap(tap)
-        except Exception:
+        except Exception as exc:
+            logger.warning("archive append_tap failed, falling back to taps.jsonl: %s", exc)
             _jsonl_append(taps_jsonl, tap)
 
     def _do_ui_tap(button: str, fi: int, reason: str) -> Any:
@@ -948,6 +954,7 @@ def run_agent(
         try:
             return fn(button, frame_idx=fi, reason=reason)
         except Exception as exc:
+            logger.warning("UI tap %s failed: %s", button, exc)
             summary.setdefault("ui_click_errors", []).append(str(exc))
             return None
 
@@ -1012,8 +1019,8 @@ def run_agent(
                     set_fi = getattr(predictor, "set_frame_idx", None)
                     if callable(set_fi):
                         set_fi(frame_idx)
-                except Exception:
-                    pass
+                except Exception as exc:
+                    logger.warning("predictor state sync failed: %s", exc)
             rgb = capture_fn()
             capture_ms = (time_fn() - t0) * 1000.0
             res = predictor.predict_rgb(rgb, timings=True)
@@ -1048,8 +1055,8 @@ def run_agent(
                     continue
                 try:
                     print_fn(_tracker_event_line(ev, res, row_ts))
-                except Exception:
-                    pass
+                except Exception as exc:
+                    logger.debug("failed to print tracker event line: %s", exc)
                 ev_row = {
                     "ts": row_ts,
                     "frame_idx": frame_idx,
@@ -1070,8 +1077,8 @@ def run_agent(
                         frame_idx,
                         turn_seq=(tc_for_ev or {}).get("turn_seq"),
                     )
-                except Exception:
-                    pass
+                except Exception as exc:
+                    logger.debug("archive note_frame failed: %s", exc)
 
             # Match lifecycle: zero-click lobby wait, in-match play, and
             # automatic end detection / graceful exit.  Phase 6 controlled
@@ -1088,7 +1095,8 @@ def run_agent(
                 popup_det = None
                 try:
                     hand_n = int(res.get("hand_count", 0) or 0)
-                except Exception:
+                except (TypeError, ValueError) as exc:
+                    logger.debug("invalid hand_count %r: %s", res.get("hand_count"), exc)
                     hand_n = 0
                 top_now = res.get("top_card_label")
                 if (st_before in (
@@ -1099,7 +1107,8 @@ def run_agent(
                                               LEAVING_LEADERBOARD))):
                     try:
                         lobby_det = validate_lobby_room(rgb)
-                    except Exception:
+                    except Exception as exc:
+                        logger.debug("validate_lobby_room failed: %s", exc)
                         lobby_det = None
                 end_like = (
                     scene_now in ("round_end", "lobby", "settlement")
@@ -1109,7 +1118,8 @@ def run_agent(
                 if end_like or (auto_continue or auto_queue):
                     try:
                         result_det = validate_result_leaderboard(rgb)
-                    except Exception:
+                    except Exception as exc:
+                        logger.debug("validate_result_leaderboard failed: %s", exc)
                         result_det = None
                     result_det_this_frame = result_det
                 if lifecycle.phase6_auto and st_before in (
@@ -1118,7 +1128,8 @@ def run_agent(
                 ):
                     try:
                         popup_det = detect_blocker_popup(rgb)
-                    except Exception:
+                    except Exception as exc:
+                        logger.debug("detect_blocker_popup failed: %s", exc)
                         popup_det = None
                 payload = {
                     "scene": res.get("scene") or gate_payload.get("scene"),
@@ -1151,8 +1162,8 @@ def run_agent(
                     # Release that stale pre-match lock on IN_MATCH entry.
                     try:
                         debouncer.unlock("entered_match")
-                    except Exception:
-                        pass
+                    except Exception as exc:
+                        logger.debug("debouncer unlock on match entry failed: %s", exc)
                     if multi_match and (
                         archive.current is None
                         or bool(archive.current.get("finalized"))
@@ -1168,8 +1179,8 @@ def run_agent(
                                 "type": "MATCH_STARTED",
                                 "match_id": archive.current.get("match_id"),
                             })
-                        except Exception:
-                            pass
+                        except Exception as exc:
+                            logger.warning("failed to start match archive on entry: %s", exc)
 
                 def _break_stop(audit: dict[str, Any] | None = None) -> None:
                     audit_row_local = audit or {
@@ -1216,8 +1227,8 @@ def run_agent(
                                 "click_button": "lobby_start_btn",
                                 "match_id": archive.current.get("match_id"),
                             })
-                        except Exception:
-                            pass
+                        except Exception as exc:
+                            logger.warning("failed to start match archive for lobby start: %s", exc)
                     ui_res = _do_ui_tap("lobby_start_btn", frame_idx, "auto_start")
                     if ui_res is None:
                         print_fn(f"[auto] frame={frame_idx} lobby_start_btn 不可执行(无UI tap接口)")
@@ -1309,8 +1320,8 @@ def run_agent(
                                 archive.save_frame("frame_leaderboard", rgb)
                                 if not archive.current.get("frame_result_saved"):
                                     archive.save_frame("frame_result", rgb)
-                        except Exception:
-                            pass
+                        except Exception as exc:
+                            logger.warning("failed to archive leaderboard frame before continue: %s", exc)
                     if (not is_retry and post_match_delay_ms
                             and post_match_result_time is not None):
                         rem = (float(post_match_delay_ms) / 1000.0) - (time_fn() - post_match_result_time)
@@ -1367,8 +1378,8 @@ def run_agent(
                                 trigger="post_match_result",
                                 lifecycle_state=lifecycle_state,
                             )
-                        except Exception:
-                            pass
+                        except Exception as exc:
+                            logger.warning("failed to start match archive for post_match_result: %s", exc)
                     try:
                         if result_det_this_frame is None:
                             result_det_this_frame = validate_result_leaderboard(rgb)
@@ -1384,10 +1395,11 @@ def run_agent(
                             "settlement": result_det_this_frame.get("settlement"),
                         })
                     except Exception as exc:
+                        logger.warning("failed to archive post_match_result outcome: %s", exc)
                         try:
                             archive.note_exception(exc)
-                        except Exception:
-                            pass
+                        except Exception as note_exc:
+                            logger.debug("archive note_exception failed: %s", note_exc)
                     post_match_result_time = time_fn()
                     if lc_info.get("auto_exit_after_capture") or not lc_info.get("can_continue", True):
                         if post_match_delay_ms:
@@ -1400,8 +1412,8 @@ def run_agent(
                             if lifecycle is not None:
                                 lifecycle.state = MATCH_ENDED
                                 lifecycle_state = MATCH_ENDED
-                        except Exception:
-                            pass
+                        except Exception as exc:
+                            logger.warning("failed to set lifecycle state to MATCH_ENDED: %s", exc)
                         print_fn(
                             f"[auto] frame={frame_idx} 本局结束"
                             + ("（达到最大局数）" if max_reached else "")
@@ -1427,10 +1439,10 @@ def run_agent(
                                 _Image.fromarray(rgb).save(
                                     archive.match_dir / "frame_popup_blocker.png"
                                 )
-                            except Exception:
-                                pass
-                    except Exception:
-                        pass
+                            except Exception as exc:
+                                logger.warning("failed to save match popup blocker frame: %s", exc)
+                    except Exception as exc:
+                        logger.warning("failed to save popup blocker frame %s: %s", popup_path, exc)
                     kind_popup = lc_info.get("popup_kind") or "unknown_popup"
                     print_fn(
                         f"[auto] frame={frame_idx} 检测到弹窗({kind_popup})，"
@@ -1466,8 +1478,8 @@ def run_agent(
                             from PIL import Image as _Image
                             pth = out_path / f"frame_{frame_idx:06d}_unverified_button.png"
                             _Image.fromarray(rgb).save(pth)
-                        except Exception:
-                            pass
+                        except Exception as exc:
+                            logger.warning("failed to save unverified-button frame: %s", exc)
                     elif lifecycle_action == "matchmaking_timeout":
                         print_fn(
                             f"[auto] frame={frame_idx} 匹配超时保护触发，停止等待并保存当前帧"
@@ -1477,8 +1489,8 @@ def run_agent(
                             from PIL import Image as _Image
                             pth = out_path / f"frame_{frame_idx:06d}_matchmaking_timeout.png"
                             _Image.fromarray(rgb).save(pth)
-                        except Exception:
-                            pass
+                        except Exception as exc:
+                            logger.warning("failed to save matchmaking-timeout frame: %s", exc)
                     else:
                         max_reached = bool(lc_info.get("max_games_reached")) or lifecycle_action == "max_games_reached"
                         if lifecycle_action == "leaderboard_leave_timeout":
@@ -1501,8 +1513,8 @@ def run_agent(
                             archive.save_frame("frame_result", rgb)
                             if (result_det_this_frame or {}).get("is_leaderboard"):
                                 archive.save_frame("frame_leaderboard", rgb)
-                        except Exception:
-                            pass
+                        except Exception as exc:
+                            logger.warning("failed to archive match result frame: %s", exc)
                         _finalize_current(frame_idx, row_ts)
                     summary["round_end_auto_exit"] = True
                     summary["lifecycle_end_frame"] = frame_idx
@@ -1531,10 +1543,11 @@ def run_agent(
                         })
                         _finalize_current(frame_idx, row_ts)
                     except Exception as exc:
+                        logger.warning("failed to archive MATCH_END_DETECTED outcome: %s", exc)
                         try:
                             archive.note_exception(exc)
-                        except Exception:
-                            pass
+                        except Exception as note_exc:
+                            logger.debug("archive note_exception failed: %s", note_exc)
                     summary["round_end_auto_exit"] = True
                     summary["lifecycle_end_frame"] = frame_idx
                     summary["lifecycle_end_ts"] = row_ts
@@ -1809,8 +1822,8 @@ def run_agent(
                                 print_fn(_line)
                             last_turn_block_key = block_key
                             last_turn_block_time = now_block
-                    except Exception:
-                        pass
+                    except Exception as exc:
+                        logger.debug("turn block rendering failed: %s", exc)
 
                 confirm_fn = _confirm_factory(p_res) if mode == "supervised" else None
                 result = executor.execute(
@@ -1835,6 +1848,7 @@ def run_agent(
                             _Image.fromarray(frame).save(timeout_path)
                             audit_row["timeout_frame"] = str(timeout_path)
                         except Exception as exc:
+                            logger.warning("failed to save popup timeout frame: %s", exc)
                             audit_row["timeout_frame_error"] = str(exc)
                 transient = (
                     result.status == "blocked"
@@ -1901,24 +1915,24 @@ def run_agent(
                                 p_kind, executed=(result.status == "ok"),
                                 recommended=bool(emit_new),
                             )
-                        except Exception:
-                            pass
+                        except Exception as exc:
+                            logger.debug("archive note_action failed: %s", exc)
                     try:
                         archive.note_execution(
                             result.status, result.blocked_reason, retry=bool(result.retry)
                         )
                         if getattr(result, "error", ""):
                             archive.note_exception(str(result.error))
-                    except Exception:
-                        pass
+                    except Exception as exc:
+                        logger.debug("archive note_execution failed: %s", exc)
                     try:
                         print_fn(
                             f"[{hms_now}] [执行] 动作:{_format_recommendation(p_res)} | "
                             f"像素计划:{planned_text or '(无)'} | "
                             f"理由:{_decision_reason(p_res)}"
                         )
-                    except Exception:
-                        pass
+                    except Exception as exc:
+                        logger.debug("failed to print execution summary line: %s", exc)
 
                     if result.status == "dry_run":
                         _emit_decision_summary(
@@ -2016,8 +2030,8 @@ def run_agent(
         summary["exception"] = str(exc)
         try:
             archive.note_exception(exc)
-        except Exception:
-            pass
+        except Exception as note_exc:
+            logger.debug("archive note_exception failed: %s", note_exc)
         print_fn(f"[{mode}] exception: {exc} — stopped safely")
     finally:
         summary["finished"] = time.strftime("%Y-%m-%dT%H:%M:%S")
@@ -2033,16 +2047,16 @@ def run_agent(
                     end_ts=lifecycle.match_end_ts or summary["finished"],
                     lifecycle_summary=lifecycle.summary(),
                 )
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.warning("fallback match finalize failed: %s", exc)
         try:
             summary["matches"] = [dict(r) for r in archive.records]
             summary["results_summary"] = summarize_results(archive.records)
             summary["history_path"] = str(archive.history_path)
             if archive.records:
                 summary["results_table"] = summary["results_summary"]["results_table"]
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.warning("failed to collect match summary: %s", exc)
         if lifecycle is not None:
             summary["lifecycle"] = lifecycle.summary()
             summary["lifecycle_state"] = lifecycle.state
@@ -2064,8 +2078,8 @@ def run_agent(
                         f"turns={row.get('total_turns')} dur={row.get('duration_s')}s "
                         f"actions={row.get('own_action_distribution')}"
                     )
-            except Exception:
-                pass
+            except Exception as exc:
+                logger.warning("failed to print match results summary: %s", exc)
         if write_replay:
             try:
                 from tools.replay_shadow_log import generate_replay_report
@@ -2076,6 +2090,7 @@ def run_agent(
                 )
                 summary["replay_contact_sheet"] = rep["contact_sheet"]
             except Exception as exc:  # replay failure must not lose audit logs
+                logger.warning("replay report generation failed: %s", exc)
                 summary["replay_error"] = str(exc)
         (out_path / "agent_summary.json").write_text(
             json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8"
@@ -2161,8 +2176,8 @@ def main(argv: list[str] | None = None) -> int:
         try:
             signal.signal(signal.SIGINT, _on_signal)
             signal.signal(signal.SIGTERM, _on_signal)
-        except Exception:
-            pass
+        except (ValueError, OSError) as exc:
+            logger.warning("failed to install signal handlers: %s", exc)
 
     auto_queue = bool(args.auto_queue)
     auto_start = bool(args.auto_start or auto_queue)
