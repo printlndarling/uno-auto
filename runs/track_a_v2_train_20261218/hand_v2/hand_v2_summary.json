@@ -1,0 +1,124 @@
+{
+  "run": "track_a_v2_train_20261218/hand_v2",
+  "device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "dataset": {
+    "train": 860,
+    "val": 386
+  },
+  "hand_color_cls_v2": {
+    "name": "hand_color_cls_v2",
+    "epochs": 12,
+    "best_epoch": 8,
+    "best_val": {
+      "n": 386,
+      "color_accuracy": 0.9948,
+      "val_loss": 0.1172
+    },
+    "train_time_s": 60.49,
+    "peak_vram_alloc_mb": 432.44,
+    "peak_vram_reserved_mb": 460.0
+  },
+  "hand_symbol_cls_v2": {
+    "name": "hand_symbol_cls_v2",
+    "epochs": 26,
+    "best_epoch": 18,
+    "best_val": {
+      "n": 386,
+      "symbol_accuracy": 0.9741,
+      "macro_recall_present": 0.9684,
+      "missing_symbols": [
+        "0",
+        "7",
+        "9",
+        "reverse",
+        "wild"
+      ],
+      "per_symbol": {
+        "0": {
+          "n": 0,
+          "correct": 0,
+          "recall": null
+        },
+        "1": {
+          "n": 57,
+          "correct": 57,
+          "recall": 1.0
+        },
+        "2": {
+          "n": 84,
+          "correct": 83,
+          "recall": 0.9881
+        },
+        "3": {
+          "n": 4,
+          "correct": 4,
+          "recall": 1.0
+        },
+        "4": {
+          "n": 72,
+          "correct": 72,
+          "recall": 1.0
+        },
+        "5": {
+          "n": 43,
+          "correct": 43,
+          "recall": 1.0
+        },
+        "6": {
+          "n": 49,
+          "correct": 47,
+          "recall": 0.9592
+        },
+        "7": {
+          "n": 0,
+          "correct": 0,
+          "recall": null
+        },
+        "8": {
+          "n": 4,
+          "correct": 4,
+          "recall": 1.0
+        },
+        "9": {
+          "n": 0,
+          "correct": 0,
+          "recall": null
+        },
+        "skip": {
+          "n": 53,
+          "correct": 48,
+          "recall": 0.9057
+        },
+        "reverse": {
+          "n": 0,
+          "correct": 0,
+          "recall": null
+        },
+        "draw2": {
+          "n": 3,
+          "correct": 3,
+          "recall": 1.0
+        },
+        "wild": {
+          "n": 0,
+          "correct": 0,
+          "recall": null
+        },
+        "wild4": {
+          "n": 7,
+          "correct": 7,
+          "recall": 1.0
+        },
+        "UNKNOWN": {
+          "n": 10,
+          "correct": 8,
+          "recall": 0.8
+        }
+      },
+      "val_loss": 0.22107
+    },
+    "train_time_s": 167.36,
+    "peak_vram_alloc_mb": 833.32,
+    "peak_vram_reserved_mb": 1078.0
+  }
+}

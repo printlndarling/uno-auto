@@ -1,0 +1,513 @@
+{
+  "color_head": {
+    "best": {
+      "epoch": 9,
+      "metrics": {
+        "epoch": 9,
+        "score": 0.99632,
+        "train_acc": 1.0,
+        "train_loss": 0.24614,
+        "val_color_acc_pos": 0.9955,
+        "val_macro_recall_present": 0.9947,
+        "val_per_class": {
+          "B": {
+            "correct": 140,
+            "n": 140
+          },
+          "G": {
+            "correct": 157,
+            "n": 157
+          },
+          "R": {
+            "correct": 120,
+            "n": 122
+          },
+          "WILD": {
+            "correct": 98,
+            "n": 99
+          },
+          "Y": {
+            "correct": 149,
+            "n": 149
+          }
+        },
+        "val_unknown_acc": 1.0
+      },
+      "score": 0.9963216851584143
+    },
+    "curves_path": "curves_color.json",
+    "peak_vram_alloc_mb": 900.41,
+    "train_time_s": 222.78
+  },
+  "crop_box": [
+    730,
+    310,
+    320,
+    320
+  ],
+  "empty_symbol_classes": [],
+  "input_size": [
+    160,
+    160
+  ],
+  "joint_val": {
+    "real_r03": {
+      "color_accuracy": 0.9254,
+      "errors": [
+        {
+          "color_conf": 0.973423,
+          "correct": false,
+          "gt_color": "Y",
+          "gt_symbol": "skip",
+          "image_id": "cap_000184",
+          "pred_color": "UNKNOWN",
+          "pred_symbol": "UNKNOWN",
+          "raw_color": "Y",
+          "raw_symbol": "UNKNOWN",
+          "symbol_conf": 0.791382,
+          "unknown_conf": 0.794056
+        },
+        {
+          "color_conf": 0.965774,
+          "correct": false,
+          "gt_color": "Y",
+          "gt_symbol": "skip",
+          "image_id": "cap_000186",
+          "pred_color": "Y",
+          "pred_symbol": "4",
+          "raw_color": "Y",
+          "raw_symbol": "4",
+          "symbol_conf": 0.880516,
+          "unknown_conf": 0.007597
+        },
+        {
+          "color_conf": 0.963447,
+          "correct": false,
+          "gt_color": "G",
+          "gt_symbol": "2",
+          "image_id": "cap_000192",
+          "pred_color": "G",
+          "pred_symbol": "4",
+          "raw_color": "G",
+          "raw_symbol": "4",
+          "symbol_conf": 0.375676,
+          "unknown_conf": 0.009196
+        },
+        {
+          "color_conf": 0.965057,
+          "correct": false,
+          "gt_color": "G",
+          "gt_symbol": "2",
+          "image_id": "cap_000195",
+          "pred_color": "G",
+          "pred_symbol": "5",
+          "raw_color": "G",
+          "raw_symbol": "5",
+          "symbol_conf": 0.404423,
+          "unknown_conf": 0.00865
+        },
+        {
+          "color_conf": 0.962772,
+          "correct": false,
+          "gt_color": "G",
+          "gt_symbol": "skip",
+          "image_id": "cap_000199",
+          "pred_color": "G",
+          "pred_symbol": "draw2",
+          "raw_color": "G",
+          "raw_symbol": "draw2",
+          "symbol_conf": 0.76872,
+          "unknown_conf": 0.016855
+        },
+        {
+          "color_conf": 0.70518,
+          "correct": false,
+          "gt_color": "B",
+          "gt_symbol": "skip",
+          "image_id": "cap_000201",
+          "pred_color": "UNKNOWN",
+          "pred_symbol": "UNKNOWN",
+          "raw_color": "B",
+          "raw_symbol": "UNKNOWN",
+          "symbol_conf": 0.939611,
+          "unknown_conf": 0.942787
+        },
+        {
+          "color_conf": 0.952485,
+          "correct": false,
+          "gt_color": "R",
+          "gt_symbol": "skip",
+          "image_id": "cap_000212",
+          "pred_color": "UNKNOWN",
+          "pred_symbol": "UNKNOWN",
+          "raw_color": "UNKNOWN",
+          "raw_symbol": "UNKNOWN",
+          "symbol_conf": 0.933601,
+          "unknown_conf": 0.996845
+        },
+        {
+          "color_conf": 0.945899,
+          "correct": false,
+          "gt_color": "R",
+          "gt_symbol": "0",
+          "image_id": "cap_000214",
+          "pred_color": "R",
+          "pred_symbol": "skip",
+          "raw_color": "R",
+          "raw_symbol": "skip",
+          "symbol_conf": 0.667628,
+          "unknown_conf": 0.014732
+        },
+        {
+          "color_conf": 0.953503,
+          "correct": false,
+          "gt_color": "B",
+          "gt_symbol": "skip",
+          "image_id": "cap_000234",
+          "pred_color": "B",
+          "pred_symbol": "draw2",
+          "raw_color": "B",
+          "raw_symbol": "draw2",
+          "symbol_conf": 0.67838,
+          "unknown_conf": 0.014252
+        },
+        {
+          "color_conf": 0.955616,
+          "correct": false,
+          "gt_color": "B",
+          "gt_symbol": "skip",
+          "image_id": "cap_000235",
+          "pred_color": "B",
+          "pred_symbol": "draw2",
+          "raw_color": "B",
+          "raw_symbol": "draw2",
+          "symbol_conf": 0.656172,
+          "unknown_conf": 0.014576
+        },
+        {
+          "color_conf": 0.956694,
+          "correct": false,
+          "gt_color": "R",
+          "gt_symbol": "skip",
+          "image_id": "cap_000238",
+          "pred_color": "R",
+          "pred_symbol": "draw2",
+          "raw_color": "R",
+          "raw_symbol": "draw2",
+          "symbol_conf": 0.639804,
+          "unknown_conf": 0.015189
+        },
+        {
+          "color_conf": 0.95541,
+          "correct": false,
+          "gt_color": "R",
+          "gt_symbol": "skip",
+          "image_id": "cap_000239",
+          "pred_color": "R",
+          "pred_symbol": "draw2",
+          "raw_color": "R",
+          "raw_symbol": "draw2",
+          "symbol_conf": 0.651698,
+          "unknown_conf": 0.015272
+        },
+        {
+          "color_conf": 0.971422,
+          "correct": false,
+          "gt_color": "R",
+          "gt_symbol": "reverse",
+          "image_id": "cap_000240",
+          "pred_color": "R",
+          "pred_symbol": "9",
+          "raw_color": "R",
+          "raw_symbol": "9",
+          "symbol_conf": 0.609418,
+          "unknown_conf": 0.009742
+        },
+        {
+          "color_conf": 0.962621,
+          "correct": false,
+          "gt_color": "R",
+          "gt_symbol": "2",
+          "image_id": "cap_000241",
+          "pred_color": "R",
+          "pred_symbol": "9",
+          "raw_color": "R",
+          "raw_symbol": "9",
+          "symbol_conf": 0.369951,
+          "unknown_conf": 0.016887
+        },
+        {
+          "color_conf": 0.964628,
+          "correct": false,
+          "gt_color": "R",
+          "gt_symbol": "2",
+          "image_id": "cap_000242",
+          "pred_color": "R",
+          "pred_symbol": "9",
+          "raw_color": "R",
+          "raw_symbol": "9",
+          "symbol_conf": 0.330461,
+          "unknown_conf": 0.015874
+        },
+        {
+          "color_conf": 0.963867,
+          "correct": false,
+          "gt_color": "R",
+          "gt_symbol": "2",
+          "image_id": "cap_000243",
+          "pred_color": "R",
+          "pred_symbol": "9",
+          "raw_color": "R",
+          "raw_symbol": "9",
+          "symbol_conf": 0.39601,
+          "unknown_conf": 0.01666
+        },
+        {
+          "color_conf": 0.419916,
+          "correct": false,
+          "gt_color": "WILD",
+          "gt_symbol": "wild4",
+          "image_id": "cap_000244",
+          "pred_color": "UNKNOWN",
+          "pred_symbol": "UNKNOWN",
+          "raw_color": "WILD",
+          "raw_symbol": "UNKNOWN",
+          "symbol_conf": 0.717519,
+          "unknown_conf": 0.756263
+        },
+        {
+          "color_conf": 0.621849,
+          "correct": false,
+          "gt_color": "WILD",
+          "gt_symbol": "wild4",
+          "image_id": "cap_000246",
+          "pred_color": "UNKNOWN",
+          "pred_symbol": "UNKNOWN",
+          "raw_color": "UNKNOWN",
+          "raw_symbol": "UNKNOWN",
+          "symbol_conf": 0.607761,
+          "unknown_conf": 0.851674
+        },
+        {
+          "color_conf": 0.963955,
+          "correct": false,
+          "gt_color": "WILD",
+          "gt_symbol": "wild",
+          "image_id": "cap_000248",
+          "pred_color": "WILD",
+          "pred_symbol": "wild4",
+          "raw_color": "WILD",
+          "raw_symbol": "wild4",
+          "symbol_conf": 0.949902,
+          "unknown_conf": 0.005317
+        },
+        {
+          "color_conf": 0.903637,
+          "correct": false,
+          "gt_color": "B",
+          "gt_symbol": "2",
+          "image_id": "cap_000255",
+          "pred_color": "B",
+          "pred_symbol": "4",
+          "raw_color": "B",
+          "raw_symbol": "4",
+          "symbol_conf": 0.193613,
+          "unknown_conf": 0.03198
+        }
+      ],
+      "joint_accuracy": 0.7015,
+      "n_pos": 67,
+      "n_unknown": 16,
+      "per_symbol": {
+        "0": {
+          "correct": 0,
+          "n": 1
+        },
+        "2": {
+          "correct": 6,
+          "n": 12
+        },
+        "3": {
+          "correct": 4,
+          "n": 4
+        },
+        "4": {
+          "correct": 4,
+          "n": 4
+        },
+        "8": {
+          "correct": 5,
+          "n": 5
+        },
+        "draw2": {
+          "correct": 1,
+          "n": 1
+        },
+        "reverse": {
+          "correct": 3,
+          "n": 4
+        },
+        "skip": {
+          "correct": 8,
+          "n": 17
+        },
+        "wild": {
+          "correct": 4,
+          "n": 5
+        },
+        "wild4": {
+          "correct": 12,
+          "n": 14
+        }
+      },
+      "raw_head_color_accuracy_pos": 0.9701,
+      "raw_head_symbol_accuracy_pos": 0.7015,
+      "score": 0.77612,
+      "symbol_accuracy": 0.7015,
+      "unknown_recall": 1.0
+    }
+  },
+  "model_name": "top_card_cls_v3",
+  "symbol_head": {
+    "best": {
+      "epoch": 15,
+      "metrics": {
+        "epoch": 15,
+        "score": 0.97,
+        "train_acc": 0.9838,
+        "train_loss": 0.37914,
+        "val_macro_recall_present": 0.973,
+        "val_per_class": {
+          "0": {
+            "correct": 40,
+            "n": 41
+          },
+          "1": {
+            "correct": 39,
+            "n": 40
+          },
+          "2": {
+            "correct": 46,
+            "n": 52
+          },
+          "3": {
+            "correct": 44,
+            "n": 44
+          },
+          "4": {
+            "correct": 44,
+            "n": 44
+          },
+          "5": {
+            "correct": 40,
+            "n": 40
+          },
+          "6": {
+            "correct": 40,
+            "n": 40
+          },
+          "7": {
+            "correct": 40,
+            "n": 40
+          },
+          "8": {
+            "correct": 45,
+            "n": 45
+          },
+          "9": {
+            "correct": 40,
+            "n": 40
+          },
+          "draw2": {
+            "correct": 41,
+            "n": 41
+          },
+          "reverse": {
+            "correct": 43,
+            "n": 44
+          },
+          "skip": {
+            "correct": 48,
+            "n": 57
+          },
+          "wild": {
+            "correct": 44,
+            "n": 45
+          },
+          "wild4": {
+            "correct": 52,
+            "n": 54
+          }
+        },
+        "val_symbol_acc_pos": 0.9685,
+        "val_unknown_acc": 0.9737
+      },
+      "score": 0.9700001540747468
+    },
+    "curves_path": "curves_symbol.json",
+    "peak_vram_alloc_mb": 909.21,
+    "train_time_s": 324.93
+  },
+  "train_counts": {
+    "real": 274,
+    "symbol_coverage": {
+      "0": 202,
+      "1": 153,
+      "2": 184,
+      "3": 156,
+      "4": 165,
+      "5": 149,
+      "6": 190,
+      "7": 158,
+      "8": 162,
+      "9": 201,
+      "UNKNOWN": 360,
+      "draw2": 162,
+      "reverse": 175,
+      "skip": 172,
+      "wild": 190,
+      "wild4": 192
+    },
+    "symbols": {
+      "0": 202,
+      "1": 153,
+      "2": 184,
+      "3": 156,
+      "4": 165,
+      "5": 149,
+      "6": 190,
+      "7": 158,
+      "8": 162,
+      "9": 201,
+      "UNKNOWN": 360,
+      "draw2": 162,
+      "reverse": 175,
+      "skip": 172,
+      "wild": 190,
+      "wild4": 192
+    },
+    "synth": 2697
+  },
+  "val_counts": {
+    "real": 83,
+    "symbols": {
+      "0": 41,
+      "1": 40,
+      "2": 52,
+      "3": 44,
+      "4": 44,
+      "5": 40,
+      "6": 40,
+      "7": 40,
+      "8": 45,
+      "9": 40,
+      "UNKNOWN": 76,
+      "draw2": 41,
+      "reverse": 44,
+      "skip": 57,
+      "wild": 45,
+      "wild4": 54
+    },
+    "synth": 660
+  }
+}

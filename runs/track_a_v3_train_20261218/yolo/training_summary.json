@@ -1,0 +1,52 @@
+{
+  "base_weights": "runs/track_a_v2_train_20261218/yolo/weights/yolo11n.pt",
+  "base_weights_mb": 5.614,
+  "batch": 16,
+  "checkpoint": "runs/track_a_v3_train_20261218/yolo/checkpoints/card_top_yolo_best.pt",
+  "class_names": [
+    "card_strip",
+    "top_card"
+  ],
+  "epochs": 20,
+  "flip_policy": "fliplr=0.0 flipud=0.0 (strict no horizontal/vertical flip)",
+  "imgsz": 960,
+  "model_name": "card_top_yolo11n",
+  "names": [
+    "card_strip",
+    "top_card"
+  ],
+  "nc": 2,
+  "onnx": "runs/track_a_v3_train_20261218/yolo/card_top_yolo.onnx",
+  "onnx_mb": 10.874,
+  "onnx_shape": [
+    1,
+    6,
+    18900
+  ],
+  "peak_vram_alloc_mb": null,
+  "summary_reconstructed_from_log": "killed first run error was only JSON path serialization after successful best.pt/ONNX copy; metrics parsed from /tmp/train_yolo_v3b.log",
+  "train_dir": "runs/track_a_v3_train_20261218/yolo/train/card_top_yolo11n",
+  "train_time_s": 273.6,
+  "val_r03_real": {
+    "map50": 0.935,
+    "map50_95": 0.845,
+    "per_class": {
+      "card_strip": {
+        "instances": 386,
+        "map50": 1.0,
+        "map50_95": 0.972,
+        "precision": 0.998,
+        "recall": 1.0
+      },
+      "top_card": {
+        "instances": 52,
+        "map50": 0.87,
+        "map50_95": 0.719,
+        "precision": 0.841,
+        "recall": 0.942
+      }
+    },
+    "precision": 0.92,
+    "recall": 0.971
+  }
+}

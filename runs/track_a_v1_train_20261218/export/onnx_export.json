@@ -1,0 +1,42 @@
+{
+  "hand_slot_cls": {
+    "path": "runs/track_a_v1_train_20261218/export/hand_slot_cls.onnx",
+    "bytes": 8652980,
+    "opset": 17,
+    "ort_providers": [
+      "TensorrtExecutionProvider",
+      "CUDAExecutionProvider",
+      "CPUExecutionProvider"
+    ],
+    "verified_batch3_shapes": [
+      [
+        3,
+        6
+      ],
+      [
+        3,
+        16
+      ]
+    ]
+  },
+  "top_card_cls": {
+    "path": "runs/track_a_v1_train_20261218/export/top_card_cls.onnx",
+    "bytes": 8652981,
+    "opset": 17,
+    "ort_providers": [
+      "TensorrtExecutionProvider",
+      "CUDAExecutionProvider",
+      "CPUExecutionProvider"
+    ],
+    "verified_batch3_shapes": [
+      [
+        3,
+        6
+      ],
+      [
+        3,
+        16
+      ]
+    ]
+  }
+}

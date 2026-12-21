@@ -1,0 +1,34 @@
+{
+  "base_weights": "/home/darling/projects/uno-auto/runs/track_a_v2_train_20261218/yolo/weights/yolo11n.pt",
+  "base_weights_mb": 5.614,
+  "batch": 16,
+  "checkpoint": "runs/track_a_v2_train_20261218/yolo/checkpoints/hand_strip_yolo_best.pt",
+  "epochs": 25,
+  "flip_policy": "fliplr=0.0 flipud=0.0 (strict no horizontal/vertical flip)",
+  "imgsz": 960,
+  "model_name": "hand_strip_yolo",
+  "onnx": "runs/track_a_v2_train_20261218/yolo/hand_strip_yolo.onnx",
+  "onnx_mb": 10.873,
+  "peak_vram_alloc_mb": 5067.51,
+  "train_dir": "runs/track_a_v2_train_20261218/yolo/train/hand_strip_yolo11n",
+  "train_time_s": 314.16,
+  "val_r03_real": {
+    "map50": 1.0,
+    "map50_95": 0.9852345712613839,
+    "metrics": {
+      "fitness": 0.9852345712613839,
+      "metrics/mAP50(B)": 1.0,
+      "metrics/mAP50-95(B)": 0.9852345712613839,
+      "metrics/precision(B)": 0.9998549719413784,
+      "metrics/recall(B)": 1.0
+    },
+    "precision": 0.9998549719413784,
+    "recall": 1.0,
+    "speed_ms": {
+      "inference": 3.8561719300841886,
+      "loss": 0.00036637951344461507,
+      "postprocess": 0.10099777505851128,
+      "preprocess": 0.45663704292219076
+    }
+  }
+}

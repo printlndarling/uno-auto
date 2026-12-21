@@ -13,6 +13,8 @@
 > 基础段/格式段保持冻结不变（`mode="duo"` 对应实测的「经典 双人」2v2 模式）。
 > 早期为验证部署而截取的 Linux 桌面素材仍保存在 `data/screenshots/raw/`，**不属于**游戏数据集。
 
+> **大文件资产**：GGUF 模型权重与原始/训练数据集随 [Release v1.0-assets](https://github.com/printlndarling/uno-auto/releases/tag/v1.0-assets) 发布，恢复步骤与 SHA256 见 `docs/RELEASE_ASSETS.md`；训练产出的 `.pt` / `.onnx` 权重已在仓库 `runs/` 下。
+
 ---
 
 ## 1. 已部署组件（2026-12-17 实测）

@@ -1,0 +1,533 @@
+{
+  "all_16_symbol_coverage": {
+    "empty_train": [],
+    "empty_val": [],
+    "symbols": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "skip",
+      "reverse",
+      "draw2",
+      "wild",
+      "wild4",
+      "UNKNOWN"
+    ],
+    "train_counts": {
+      "0": 202,
+      "1": 153,
+      "2": 184,
+      "3": 156,
+      "4": 165,
+      "5": 149,
+      "6": 190,
+      "7": 158,
+      "8": 162,
+      "9": 201,
+      "UNKNOWN": 360,
+      "draw2": 162,
+      "reverse": 175,
+      "skip": 172,
+      "wild": 190,
+      "wild4": 192
+    },
+    "val_counts": {
+      "0": 41,
+      "1": 40,
+      "2": 52,
+      "3": 44,
+      "4": 44,
+      "5": 40,
+      "6": 40,
+      "7": 40,
+      "8": 45,
+      "9": 40,
+      "UNKNOWN": 76,
+      "draw2": 41,
+      "reverse": 44,
+      "skip": 57,
+      "wild": 45,
+      "wild4": 54
+    }
+  },
+  "crop_box": [
+    730,
+    310,
+    320,
+    320
+  ],
+  "dataset_dir": "runs/track_a_v3_train_20261218/top_v3/dataset",
+  "flip_policy": "no horizontal/vertical flip anywhere; 0..360 rotation",
+  "input_size": [
+    160,
+    160
+  ],
+  "leakage_guards": {
+    "gold43_used": false,
+    "r02_used": false,
+    "templates_source_rounds": [
+      "r20261218_01",
+      "r20261218_04",
+      "r20261218_05"
+    ]
+  },
+  "model_name": "top_card_cls_v3",
+  "synth_train_meta": {
+    "background_pool_size": 40,
+    "colour_hue_transfer_prob": 0.72,
+    "hybrid_digit_variants": {
+      "0": 16,
+      "2": 16,
+      "6": 16,
+      "9": 16
+    },
+    "per_symbol_counts": {
+      "0": 182,
+      "1": 145,
+      "2": 182,
+      "3": 145,
+      "4": 145,
+      "5": 145,
+      "6": 182,
+      "7": 145,
+      "8": 145,
+      "9": 182,
+      "draw2": 145,
+      "reverse": 145,
+      "skip": 145,
+      "wild": 182,
+      "wild4": 182
+    },
+    "procedural_symbols": [
+      "0",
+      "2",
+      "6",
+      "9",
+      "wild",
+      "wild4"
+    ],
+    "rotation": "uniform 0..360 deg; NO horizontal/vertical flip",
+    "unknown": 300
+  },
+  "synth_val_meta": {
+    "background_pool_size": 40,
+    "colour_hue_transfer_prob": 0.72,
+    "hybrid_digit_variants": {
+      "0": 16,
+      "2": 16,
+      "6": 16,
+      "9": 16
+    },
+    "per_symbol_counts": {
+      "0": 40,
+      "1": 40,
+      "2": 40,
+      "3": 40,
+      "4": 40,
+      "5": 40,
+      "6": 40,
+      "7": 40,
+      "8": 40,
+      "9": 40,
+      "draw2": 40,
+      "reverse": 40,
+      "skip": 40,
+      "wild": 40,
+      "wild4": 40
+    },
+    "procedural_symbols": [
+      "0",
+      "2",
+      "6",
+      "9",
+      "wild",
+      "wild4"
+    ],
+    "rotation": "uniform 0..360 deg; NO horizontal/vertical flip",
+    "unknown": 60
+  },
+  "template_policy": {
+    "missing_template_symbols": [
+      "0",
+      "2",
+      "6",
+      "9",
+      "wild",
+      "wild4"
+    ],
+    "n_real_templates": 223,
+    "narrow_strips_admitted": 0,
+    "narrow_strips_total_points": 0,
+    "procedural_digits_glyph_assets": {
+      "0": {
+        "area": 848,
+        "bbox_in_roi": [
+          28,
+          24,
+          34,
+          47
+        ],
+        "glyph_size": [
+          40,
+          53
+        ],
+        "method": "white_component+black_outline from r01/r04/r05 hand strip top-left",
+        "n_candidates": 12,
+        "roi": [
+          82,
+          84
+        ],
+        "source_image_id": "cap_000382",
+        "source_round_id": "r20261218_04"
+      },
+      "2": {
+        "area": 847,
+        "bbox_in_roi": [
+          27,
+          21,
+          34,
+          49
+        ],
+        "glyph_size": [
+          40,
+          55
+        ],
+        "method": "white_component+black_outline from r01/r04/r05 hand strip top-left",
+        "n_candidates": 12,
+        "roi": [
+          83,
+          84
+        ],
+        "source_image_id": "cap_000372",
+        "source_round_id": "r20261218_04"
+      },
+      "6": {
+        "area": 768,
+        "bbox_in_roi": [
+          28,
+          24,
+          31,
+          45
+        ],
+        "glyph_size": [
+          37,
+          51
+        ],
+        "method": "white_component+black_outline from r01/r04/r05 hand strip top-left",
+        "n_candidates": 20,
+        "roi": [
+          83,
+          84
+        ],
+        "source_image_id": "cap_000408",
+        "source_round_id": "r20261218_05"
+      },
+      "9": {
+        "area": 719,
+        "bbox_in_roi": [
+          30,
+          23,
+          30,
+          43
+        ],
+        "glyph_size": [
+          36,
+          49
+        ],
+        "method": "white_component+black_outline from r01/r04/r05 hand strip top-left",
+        "n_candidates": 20,
+        "roi": [
+          83,
+          84
+        ],
+        "source_image_id": "cap_000380",
+        "source_round_id": "r20261218_04"
+      }
+    },
+    "procedural_faces_cover_all_16_in_train": true,
+    "procedural_supplement_symbols": [
+      "0",
+      "2",
+      "6",
+      "9",
+      "wild",
+      "wild4"
+    ],
+    "real_symbol2_train_animation_tiles": [
+      {
+        "color": "Y",
+        "image_id": "cap_000457",
+        "round_id": "r20261218_05",
+        "size": [
+          124,
+          159
+        ],
+        "visible_box": [
+          914,
+          109,
+          124,
+          159
+        ]
+      },
+      {
+        "color": "Y",
+        "image_id": "cap_000458",
+        "round_id": "r20261218_05",
+        "size": [
+          124,
+          158
+        ],
+        "visible_box": [
+          915,
+          105,
+          124,
+          158
+        ]
+      }
+    ],
+    "real_template_symbols": [
+      "1",
+      "3",
+      "4",
+      "5",
+      "7",
+      "8",
+      "draw2",
+      "reverse",
+      "skip"
+    ]
+  },
+  "tile_extract_skipped": {
+    "narrow_partial_strip": 636,
+    "unknown_label": 1
+  },
+  "top_real_extract_meta": {
+    "extra_check69_train_added": 27,
+    "skipped": {
+      "check_6_9_inconsistent:color_conflict:B!=G": 3,
+      "check_6_9_inconsistent:color_conflict:R!=G": 1,
+      "check_6_9_val_removed": 4,
+      "round_not_train_val_or_holdout": 107,
+      "top_inconsistent:color_conflict:B!=G": 9,
+      "top_inconsistent:color_conflict:B!=R": 1,
+      "top_inconsistent:color_conflict:B!=Y": 1,
+      "top_inconsistent:color_conflict:G!=B": 1,
+      "top_inconsistent:color_conflict:G!=Y": 4,
+      "top_inconsistent:color_conflict:R!=G": 3,
+      "top_inconsistent:color_conflict:R!=Y": 4,
+      "top_inconsistent:color_conflict:Y!=G": 2,
+      "top_inconsistent:color_conflict:Y!=R": 1,
+      "top_not_definite_non_animation": 14
+    }
+  },
+  "train_all_symbols": {
+    "0": 202,
+    "1": 153,
+    "2": 184,
+    "3": 156,
+    "4": 165,
+    "5": 149,
+    "6": 190,
+    "7": 158,
+    "8": 162,
+    "9": 201,
+    "UNKNOWN": 360,
+    "draw2": 162,
+    "reverse": 175,
+    "skip": 172,
+    "wild": 190,
+    "wild4": 192
+  },
+  "train_real": {
+    "colors": {
+      "B": 23,
+      "G": 67,
+      "R": 54,
+      "UNKNOWN": 60,
+      "WILD": 18,
+      "Y": 52
+    },
+    "n": 274,
+    "sources": {
+      "real_top_check69_consistent": 27,
+      "real_top_consistent": 185,
+      "real_top_negative_animation_occluded": 42,
+      "real_top_negative_round_end": 18,
+      "real_top_train_animation_symbol2": 2
+    },
+    "symbols": {
+      "0": 20,
+      "1": 8,
+      "2": 2,
+      "3": 11,
+      "4": 20,
+      "5": 4,
+      "6": 8,
+      "7": 13,
+      "8": 17,
+      "9": 19,
+      "UNKNOWN": 60,
+      "draw2": 17,
+      "reverse": 30,
+      "skip": 27,
+      "wild": 8,
+      "wild4": 10
+    }
+  },
+  "train_synth": {
+    "colors": {
+      "B": 541,
+      "G": 486,
+      "R": 503,
+      "UNKNOWN": 300,
+      "WILD": 364,
+      "Y": 503
+    },
+    "n": 2697,
+    "sources": {
+      "synthetic_top_card_v3": 2397,
+      "synthetic_top_negative_v3": 300
+    },
+    "symbols": {
+      "0": 182,
+      "1": 145,
+      "2": 182,
+      "3": 145,
+      "4": 145,
+      "5": 145,
+      "6": 182,
+      "7": 145,
+      "8": 145,
+      "9": 182,
+      "UNKNOWN": 300,
+      "draw2": 145,
+      "reverse": 145,
+      "skip": 145,
+      "wild": 182,
+      "wild4": 182
+    }
+  },
+  "val_all_symbols": {
+    "0": 41,
+    "1": 40,
+    "2": 52,
+    "3": 44,
+    "4": 44,
+    "5": 40,
+    "6": 40,
+    "7": 40,
+    "8": 45,
+    "9": 40,
+    "UNKNOWN": 76,
+    "draw2": 41,
+    "reverse": 44,
+    "skip": 57,
+    "wild": 45,
+    "wild4": 54
+  },
+  "val_real": {
+    "colors": {
+      "B": 11,
+      "G": 6,
+      "R": 14,
+      "UNKNOWN": 16,
+      "WILD": 19,
+      "Y": 17
+    },
+    "n": 83,
+    "sources": {
+      "real_top_consistent": 67,
+      "real_top_negative_animation_occluded": 12,
+      "real_top_negative_round_end": 4
+    },
+    "symbols": {
+      "0": 1,
+      "2": 12,
+      "3": 4,
+      "4": 4,
+      "8": 5,
+      "UNKNOWN": 16,
+      "draw2": 1,
+      "reverse": 4,
+      "skip": 17,
+      "wild": 5,
+      "wild4": 14
+    }
+  },
+  "val_synth": {
+    "colors": {
+      "B": 129,
+      "G": 151,
+      "R": 108,
+      "UNKNOWN": 60,
+      "WILD": 80,
+      "Y": 132
+    },
+    "n": 660,
+    "sources": {
+      "synthetic_top_card_v3": 600,
+      "synthetic_top_negative_v3": 60
+    },
+    "symbols": {
+      "0": 40,
+      "1": 40,
+      "2": 40,
+      "3": 40,
+      "4": 40,
+      "5": 40,
+      "6": 40,
+      "7": 40,
+      "8": 40,
+      "9": 40,
+      "UNKNOWN": 60,
+      "draw2": 40,
+      "reverse": 40,
+      "skip": 40,
+      "wild": 40,
+      "wild4": 40
+    }
+  },
+  "wild_train_audit": {
+    "dropped_train_rows": {
+      "cap_000265": "yellow_+2_game_card_labelled_wild4",
+      "cap_000270": "yellow_+2_game_card_labelled_wild4",
+      "cap_000319": "wild4_artwork_labelled_wild",
+      "cap_000320": "wild4_artwork_labelled_wild",
+      "cap_000364": "blue_popup_occlusion_labelled_wild",
+      "cap_000372": "wild4_yellow_artwork_labelled_wild",
+      "cap_000449": "giant_+4_animation_labelled_wild4",
+      "cap_000460": "UNO_banner_partial_labelled_wild4"
+    },
+    "kept_wild4_train_ids": [
+      "cap_000043",
+      "cap_000044",
+      "cap_000318",
+      "cap_000368",
+      "cap_000369",
+      "cap_000370",
+      "cap_000373",
+      "cap_000374",
+      "cap_000450",
+      "cap_000451"
+    ],
+    "kept_wild_train_ids": [
+      "cap_000328",
+      "cap_000336",
+      "cap_000337",
+      "cap_000338",
+      "cap_000444",
+      "cap_000445",
+      "cap_000446",
+      "cap_000447"
+    ],
+    "reason": "train-only visual audit removed teacher-label noise; r03 val untouched",
+    "val_rows_filtered": false
+  }
+}

@@ -1,0 +1,2368 @@
+[
+  {
+    "epoch": 1,
+    "train_loss": 2.52527,
+    "train_acc": 0.286,
+    "n": 386,
+    "symbol_accuracy": 0.4041,
+    "macro_recall_present": 0.3175,
+    "val_loss": 2.48739,
+    "per_symbol": {
+      "0": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "1": {
+        "n": 57,
+        "correct": 32,
+        "recall": 0.5614
+      },
+      "2": {
+        "n": 84,
+        "correct": 0,
+        "recall": 0.0
+      },
+      "3": {
+        "n": 4,
+        "correct": 0,
+        "recall": 0.0
+      },
+      "4": {
+        "n": 72,
+        "correct": 67,
+        "recall": 0.9306
+      },
+      "5": {
+        "n": 43,
+        "correct": 0,
+        "recall": 0.0
+      },
+      "6": {
+        "n": 49,
+        "correct": 0,
+        "recall": 0.0
+      },
+      "7": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "8": {
+        "n": 4,
+        "correct": 4,
+        "recall": 1.0
+      },
+      "9": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "skip": {
+        "n": 53,
+        "correct": 53,
+        "recall": 1.0
+      },
+      "reverse": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "draw2": {
+        "n": 3,
+        "correct": 0,
+        "recall": 0.0
+      },
+      "wild": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "wild4": {
+        "n": 7,
+        "correct": 0,
+        "recall": 0.0
+      },
+      "UNKNOWN": {
+        "n": 10,
+        "correct": 0,
+        "recall": 0.0
+      }
+    }
+  },
+  {
+    "epoch": 2,
+    "train_loss": 1.81754,
+    "train_acc": 0.5581,
+    "n": 386,
+    "symbol_accuracy": 0.4845,
+    "macro_recall_present": 0.4452,
+    "val_loss": 2.07721,
+    "per_symbol": {
+      "0": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "1": {
+        "n": 57,
+        "correct": 57,
+        "recall": 1.0
+      },
+      "2": {
+        "n": 84,
+        "correct": 0,
+        "recall": 0.0
+      },
+      "3": {
+        "n": 4,
+        "correct": 0,
+        "recall": 0.0
+      },
+      "4": {
+        "n": 72,
+        "correct": 70,
+        "recall": 0.9722
+      },
+      "5": {
+        "n": 43,
+        "correct": 0,
+        "recall": 0.0
+      },
+      "6": {
+        "n": 49,
+        "correct": 0,
+        "recall": 0.0
+      },
+      "7": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "8": {
+        "n": 4,
+        "correct": 4,
+        "recall": 1.0
+      },
+      "9": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "skip": {
+        "n": 53,
+        "correct": 49,
+        "recall": 0.9245
+      },
+      "reverse": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "draw2": {
+        "n": 3,
+        "correct": 0,
+        "recall": 0.0
+      },
+      "wild": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "wild4": {
+        "n": 7,
+        "correct": 7,
+        "recall": 1.0
+      },
+      "UNKNOWN": {
+        "n": 10,
+        "correct": 0,
+        "recall": 0.0
+      }
+    }
+  },
+  {
+    "epoch": 3,
+    "train_loss": 1.25283,
+    "train_acc": 0.6992,
+    "n": 386,
+    "symbol_accuracy": 0.5207,
+    "macro_recall_present": 0.499,
+    "val_loss": 1.64389,
+    "per_symbol": {
+      "0": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "1": {
+        "n": 57,
+        "correct": 57,
+        "recall": 1.0
+      },
+      "2": {
+        "n": 84,
+        "correct": 0,
+        "recall": 0.0
+      },
+      "3": {
+        "n": 4,
+        "correct": 0,
+        "recall": 0.0
+      },
+      "4": {
+        "n": 72,
+        "correct": 42,
+        "recall": 0.5833
+      },
+      "5": {
+        "n": 43,
+        "correct": 43,
+        "recall": 1.0
+      },
+      "6": {
+        "n": 49,
+        "correct": 0,
+        "recall": 0.0
+      },
+      "7": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "8": {
+        "n": 4,
+        "correct": 4,
+        "recall": 1.0
+      },
+      "9": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "skip": {
+        "n": 53,
+        "correct": 48,
+        "recall": 0.9057
+      },
+      "reverse": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "draw2": {
+        "n": 3,
+        "correct": 0,
+        "recall": 0.0
+      },
+      "wild": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "wild4": {
+        "n": 7,
+        "correct": 7,
+        "recall": 1.0
+      },
+      "UNKNOWN": {
+        "n": 10,
+        "correct": 0,
+        "recall": 0.0
+      }
+    }
+  },
+  {
+    "epoch": 4,
+    "train_loss": 0.87002,
+    "train_acc": 0.8628,
+    "n": 386,
+    "symbol_accuracy": 0.5207,
+    "macro_recall_present": 0.5923,
+    "val_loss": 1.42514,
+    "per_symbol": {
+      "0": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "1": {
+        "n": 57,
+        "correct": 57,
+        "recall": 1.0
+      },
+      "2": {
+        "n": 84,
+        "correct": 49,
+        "recall": 0.5833
+      },
+      "3": {
+        "n": 4,
+        "correct": 4,
+        "recall": 1.0
+      },
+      "4": {
+        "n": 72,
+        "correct": 1,
+        "recall": 0.0139
+      },
+      "5": {
+        "n": 43,
+        "correct": 42,
+        "recall": 0.9767
+      },
+      "6": {
+        "n": 49,
+        "correct": 0,
+        "recall": 0.0
+      },
+      "7": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "8": {
+        "n": 4,
+        "correct": 4,
+        "recall": 1.0
+      },
+      "9": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "skip": {
+        "n": 53,
+        "correct": 34,
+        "recall": 0.6415
+      },
+      "reverse": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "draw2": {
+        "n": 3,
+        "correct": 0,
+        "recall": 0.0
+      },
+      "wild": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "wild4": {
+        "n": 7,
+        "correct": 7,
+        "recall": 1.0
+      },
+      "UNKNOWN": {
+        "n": 10,
+        "correct": 3,
+        "recall": 0.3
+      }
+    }
+  },
+  {
+    "epoch": 5,
+    "train_loss": 0.62196,
+    "train_acc": 0.9178,
+    "n": 386,
+    "symbol_accuracy": 0.6425,
+    "macro_recall_present": 0.5754,
+    "val_loss": 1.23128,
+    "per_symbol": {
+      "0": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "1": {
+        "n": 57,
+        "correct": 57,
+        "recall": 1.0
+      },
+      "2": {
+        "n": 84,
+        "correct": 79,
+        "recall": 0.9405
+      },
+      "3": {
+        "n": 4,
+        "correct": 4,
+        "recall": 1.0
+      },
+      "4": {
+        "n": 72,
+        "correct": 6,
+        "recall": 0.0833
+      },
+      "5": {
+        "n": 43,
+        "correct": 43,
+        "recall": 1.0
+      },
+      "6": {
+        "n": 49,
+        "correct": 0,
+        "recall": 0.0
+      },
+      "7": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "8": {
+        "n": 4,
+        "correct": 0,
+        "recall": 0.0
+      },
+      "9": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "skip": {
+        "n": 53,
+        "correct": 48,
+        "recall": 0.9057
+      },
+      "reverse": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "draw2": {
+        "n": 3,
+        "correct": 0,
+        "recall": 0.0
+      },
+      "wild": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "wild4": {
+        "n": 7,
+        "correct": 7,
+        "recall": 1.0
+      },
+      "UNKNOWN": {
+        "n": 10,
+        "correct": 4,
+        "recall": 0.4
+      }
+    }
+  },
+  {
+    "epoch": 6,
+    "train_loss": 0.56311,
+    "train_acc": 0.9364,
+    "n": 386,
+    "symbol_accuracy": 0.6218,
+    "macro_recall_present": 0.6452,
+    "val_loss": 1.52668,
+    "per_symbol": {
+      "0": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "1": {
+        "n": 57,
+        "correct": 57,
+        "recall": 1.0
+      },
+      "2": {
+        "n": 84,
+        "correct": 79,
+        "recall": 0.9405
+      },
+      "3": {
+        "n": 4,
+        "correct": 4,
+        "recall": 1.0
+      },
+      "4": {
+        "n": 72,
+        "correct": 1,
+        "recall": 0.0139
+      },
+      "5": {
+        "n": 43,
+        "correct": 36,
+        "recall": 0.8372
+      },
+      "6": {
+        "n": 49,
+        "correct": 0,
+        "recall": 0.0
+      },
+      "7": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "8": {
+        "n": 4,
+        "correct": 4,
+        "recall": 1.0
+      },
+      "9": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "skip": {
+        "n": 53,
+        "correct": 48,
+        "recall": 0.9057
+      },
+      "reverse": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "draw2": {
+        "n": 3,
+        "correct": 0,
+        "recall": 0.0
+      },
+      "wild": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "wild4": {
+        "n": 7,
+        "correct": 7,
+        "recall": 1.0
+      },
+      "UNKNOWN": {
+        "n": 10,
+        "correct": 4,
+        "recall": 0.4
+      }
+    }
+  },
+  {
+    "epoch": 7,
+    "train_loss": 0.54542,
+    "train_acc": 0.9419,
+    "n": 386,
+    "symbol_accuracy": 0.5907,
+    "macro_recall_present": 0.5326,
+    "val_loss": 1.27123,
+    "per_symbol": {
+      "0": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "1": {
+        "n": 57,
+        "correct": 57,
+        "recall": 1.0
+      },
+      "2": {
+        "n": 84,
+        "correct": 80,
+        "recall": 0.9524
+      },
+      "3": {
+        "n": 4,
+        "correct": 4,
+        "recall": 1.0
+      },
+      "4": {
+        "n": 72,
+        "correct": 19,
+        "recall": 0.2639
+      },
+      "5": {
+        "n": 43,
+        "correct": 38,
+        "recall": 0.8837
+      },
+      "6": {
+        "n": 49,
+        "correct": 0,
+        "recall": 0.0
+      },
+      "7": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "8": {
+        "n": 4,
+        "correct": 0,
+        "recall": 0.0
+      },
+      "9": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "skip": {
+        "n": 53,
+        "correct": 19,
+        "recall": 0.3585
+      },
+      "reverse": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "draw2": {
+        "n": 3,
+        "correct": 0,
+        "recall": 0.0
+      },
+      "wild": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "wild4": {
+        "n": 7,
+        "correct": 7,
+        "recall": 1.0
+      },
+      "UNKNOWN": {
+        "n": 10,
+        "correct": 4,
+        "recall": 0.4
+      }
+    }
+  },
+  {
+    "epoch": 8,
+    "train_loss": 0.49074,
+    "train_acc": 0.9543,
+    "n": 386,
+    "symbol_accuracy": 0.6347,
+    "macro_recall_present": 0.5632,
+    "val_loss": 1.17289,
+    "per_symbol": {
+      "0": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "1": {
+        "n": 57,
+        "correct": 57,
+        "recall": 1.0
+      },
+      "2": {
+        "n": 84,
+        "correct": 80,
+        "recall": 0.9524
+      },
+      "3": {
+        "n": 4,
+        "correct": 4,
+        "recall": 1.0
+      },
+      "4": {
+        "n": 72,
+        "correct": 32,
+        "recall": 0.4444
+      },
+      "5": {
+        "n": 43,
+        "correct": 38,
+        "recall": 0.8837
+      },
+      "6": {
+        "n": 49,
+        "correct": 0,
+        "recall": 0.0
+      },
+      "7": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "8": {
+        "n": 4,
+        "correct": 0,
+        "recall": 0.0
+      },
+      "9": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "skip": {
+        "n": 53,
+        "correct": 22,
+        "recall": 0.4151
+      },
+      "reverse": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "draw2": {
+        "n": 3,
+        "correct": 0,
+        "recall": 0.0
+      },
+      "wild": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "wild4": {
+        "n": 7,
+        "correct": 7,
+        "recall": 1.0
+      },
+      "UNKNOWN": {
+        "n": 10,
+        "correct": 5,
+        "recall": 0.5
+      }
+    }
+  },
+  {
+    "epoch": 9,
+    "train_loss": 0.47927,
+    "train_acc": 0.9605,
+    "n": 386,
+    "symbol_accuracy": 0.8653,
+    "macro_recall_present": 0.807,
+    "val_loss": 0.93612,
+    "per_symbol": {
+      "0": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "1": {
+        "n": 57,
+        "correct": 57,
+        "recall": 1.0
+      },
+      "2": {
+        "n": 84,
+        "correct": 77,
+        "recall": 0.9167
+      },
+      "3": {
+        "n": 4,
+        "correct": 4,
+        "recall": 1.0
+      },
+      "4": {
+        "n": 72,
+        "correct": 64,
+        "recall": 0.8889
+      },
+      "5": {
+        "n": 43,
+        "correct": 43,
+        "recall": 1.0
+      },
+      "6": {
+        "n": 49,
+        "correct": 21,
+        "recall": 0.4286
+      },
+      "7": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "8": {
+        "n": 4,
+        "correct": 4,
+        "recall": 1.0
+      },
+      "9": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "skip": {
+        "n": 53,
+        "correct": 50,
+        "recall": 0.9434
+      },
+      "reverse": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "draw2": {
+        "n": 3,
+        "correct": 0,
+        "recall": 0.0
+      },
+      "wild": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "wild4": {
+        "n": 7,
+        "correct": 7,
+        "recall": 1.0
+      },
+      "UNKNOWN": {
+        "n": 10,
+        "correct": 7,
+        "recall": 0.7
+      }
+    }
+  },
+  {
+    "epoch": 10,
+    "train_loss": 0.49688,
+    "train_acc": 0.9496,
+    "n": 386,
+    "symbol_accuracy": 0.9197,
+    "macro_recall_present": 0.8421,
+    "val_loss": 0.73187,
+    "per_symbol": {
+      "0": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "1": {
+        "n": 57,
+        "correct": 57,
+        "recall": 1.0
+      },
+      "2": {
+        "n": 84,
+        "correct": 77,
+        "recall": 0.9167
+      },
+      "3": {
+        "n": 4,
+        "correct": 4,
+        "recall": 1.0
+      },
+      "4": {
+        "n": 72,
+        "correct": 71,
+        "recall": 0.9861
+      },
+      "5": {
+        "n": 43,
+        "correct": 43,
+        "recall": 1.0
+      },
+      "6": {
+        "n": 49,
+        "correct": 37,
+        "recall": 0.7551
+      },
+      "7": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "8": {
+        "n": 4,
+        "correct": 4,
+        "recall": 1.0
+      },
+      "9": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "skip": {
+        "n": 53,
+        "correct": 48,
+        "recall": 0.9057
+      },
+      "reverse": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "draw2": {
+        "n": 3,
+        "correct": 0,
+        "recall": 0.0
+      },
+      "wild": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "wild4": {
+        "n": 7,
+        "correct": 7,
+        "recall": 1.0
+      },
+      "UNKNOWN": {
+        "n": 10,
+        "correct": 7,
+        "recall": 0.7
+      }
+    }
+  },
+  {
+    "epoch": 11,
+    "train_loss": 0.47993,
+    "train_acc": 0.962,
+    "n": 386,
+    "symbol_accuracy": 0.9378,
+    "macro_recall_present": 0.92,
+    "val_loss": 0.59343,
+    "per_symbol": {
+      "0": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "1": {
+        "n": 57,
+        "correct": 57,
+        "recall": 1.0
+      },
+      "2": {
+        "n": 84,
+        "correct": 76,
+        "recall": 0.9048
+      },
+      "3": {
+        "n": 4,
+        "correct": 4,
+        "recall": 1.0
+      },
+      "4": {
+        "n": 72,
+        "correct": 71,
+        "recall": 0.9861
+      },
+      "5": {
+        "n": 43,
+        "correct": 43,
+        "recall": 1.0
+      },
+      "6": {
+        "n": 49,
+        "correct": 42,
+        "recall": 0.8571
+      },
+      "7": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "8": {
+        "n": 4,
+        "correct": 4,
+        "recall": 1.0
+      },
+      "9": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "skip": {
+        "n": 53,
+        "correct": 48,
+        "recall": 0.9057
+      },
+      "reverse": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "draw2": {
+        "n": 3,
+        "correct": 2,
+        "recall": 0.6667
+      },
+      "wild": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "wild4": {
+        "n": 7,
+        "correct": 7,
+        "recall": 1.0
+      },
+      "UNKNOWN": {
+        "n": 10,
+        "correct": 8,
+        "recall": 0.8
+      }
+    }
+  },
+  {
+    "epoch": 12,
+    "train_loss": 0.45918,
+    "train_acc": 0.9705,
+    "n": 386,
+    "symbol_accuracy": 0.9663,
+    "macro_recall_present": 0.9644,
+    "val_loss": 0.42456,
+    "per_symbol": {
+      "0": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "1": {
+        "n": 57,
+        "correct": 57,
+        "recall": 1.0
+      },
+      "2": {
+        "n": 84,
+        "correct": 81,
+        "recall": 0.9643
+      },
+      "3": {
+        "n": 4,
+        "correct": 4,
+        "recall": 1.0
+      },
+      "4": {
+        "n": 72,
+        "correct": 72,
+        "recall": 1.0
+      },
+      "5": {
+        "n": 43,
+        "correct": 43,
+        "recall": 1.0
+      },
+      "6": {
+        "n": 49,
+        "correct": 46,
+        "recall": 0.9388
+      },
+      "7": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "8": {
+        "n": 4,
+        "correct": 4,
+        "recall": 1.0
+      },
+      "9": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "skip": {
+        "n": 53,
+        "correct": 48,
+        "recall": 0.9057
+      },
+      "reverse": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "draw2": {
+        "n": 3,
+        "correct": 3,
+        "recall": 1.0
+      },
+      "wild": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "wild4": {
+        "n": 7,
+        "correct": 7,
+        "recall": 1.0
+      },
+      "UNKNOWN": {
+        "n": 10,
+        "correct": 8,
+        "recall": 0.8
+      }
+    }
+  },
+  {
+    "epoch": 13,
+    "train_loss": 0.47144,
+    "train_acc": 0.9574,
+    "n": 386,
+    "symbol_accuracy": 0.9715,
+    "macro_recall_present": 0.9686,
+    "val_loss": 0.28619,
+    "per_symbol": {
+      "0": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "1": {
+        "n": 57,
+        "correct": 57,
+        "recall": 1.0
+      },
+      "2": {
+        "n": 84,
+        "correct": 80,
+        "recall": 0.9524
+      },
+      "3": {
+        "n": 4,
+        "correct": 4,
+        "recall": 1.0
+      },
+      "4": {
+        "n": 72,
+        "correct": 72,
+        "recall": 1.0
+      },
+      "5": {
+        "n": 43,
+        "correct": 43,
+        "recall": 1.0
+      },
+      "6": {
+        "n": 49,
+        "correct": 47,
+        "recall": 0.9592
+      },
+      "7": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "8": {
+        "n": 4,
+        "correct": 4,
+        "recall": 1.0
+      },
+      "9": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "skip": {
+        "n": 53,
+        "correct": 50,
+        "recall": 0.9434
+      },
+      "reverse": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "draw2": {
+        "n": 3,
+        "correct": 3,
+        "recall": 1.0
+      },
+      "wild": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "wild4": {
+        "n": 7,
+        "correct": 7,
+        "recall": 1.0
+      },
+      "UNKNOWN": {
+        "n": 10,
+        "correct": 8,
+        "recall": 0.8
+      }
+    }
+  },
+  {
+    "epoch": 14,
+    "train_loss": 0.47971,
+    "train_acc": 0.9535,
+    "n": 386,
+    "symbol_accuracy": 0.9637,
+    "macro_recall_present": 0.9641,
+    "val_loss": 0.34171,
+    "per_symbol": {
+      "0": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "1": {
+        "n": 57,
+        "correct": 57,
+        "recall": 1.0
+      },
+      "2": {
+        "n": 84,
+        "correct": 79,
+        "recall": 0.9405
+      },
+      "3": {
+        "n": 4,
+        "correct": 4,
+        "recall": 1.0
+      },
+      "4": {
+        "n": 72,
+        "correct": 72,
+        "recall": 1.0
+      },
+      "5": {
+        "n": 43,
+        "correct": 43,
+        "recall": 1.0
+      },
+      "6": {
+        "n": 49,
+        "correct": 47,
+        "recall": 0.9592
+      },
+      "7": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "8": {
+        "n": 4,
+        "correct": 4,
+        "recall": 1.0
+      },
+      "9": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "skip": {
+        "n": 53,
+        "correct": 48,
+        "recall": 0.9057
+      },
+      "reverse": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "draw2": {
+        "n": 3,
+        "correct": 3,
+        "recall": 1.0
+      },
+      "wild": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "wild4": {
+        "n": 7,
+        "correct": 7,
+        "recall": 1.0
+      },
+      "UNKNOWN": {
+        "n": 10,
+        "correct": 8,
+        "recall": 0.8
+      }
+    }
+  },
+  {
+    "epoch": 15,
+    "train_loss": 0.44791,
+    "train_acc": 0.9651,
+    "n": 386,
+    "symbol_accuracy": 0.9611,
+    "macro_recall_present": 0.9643,
+    "val_loss": 0.36004,
+    "per_symbol": {
+      "0": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "1": {
+        "n": 57,
+        "correct": 57,
+        "recall": 1.0
+      },
+      "2": {
+        "n": 84,
+        "correct": 76,
+        "recall": 0.9048
+      },
+      "3": {
+        "n": 4,
+        "correct": 4,
+        "recall": 1.0
+      },
+      "4": {
+        "n": 72,
+        "correct": 72,
+        "recall": 1.0
+      },
+      "5": {
+        "n": 43,
+        "correct": 43,
+        "recall": 1.0
+      },
+      "6": {
+        "n": 49,
+        "correct": 47,
+        "recall": 0.9592
+      },
+      "7": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "8": {
+        "n": 4,
+        "correct": 4,
+        "recall": 1.0
+      },
+      "9": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "skip": {
+        "n": 53,
+        "correct": 50,
+        "recall": 0.9434
+      },
+      "reverse": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "draw2": {
+        "n": 3,
+        "correct": 3,
+        "recall": 1.0
+      },
+      "wild": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "wild4": {
+        "n": 7,
+        "correct": 7,
+        "recall": 1.0
+      },
+      "UNKNOWN": {
+        "n": 10,
+        "correct": 8,
+        "recall": 0.8
+      }
+    }
+  },
+  {
+    "epoch": 16,
+    "train_loss": 0.44899,
+    "train_acc": 0.9605,
+    "n": 386,
+    "symbol_accuracy": 0.9637,
+    "macro_recall_present": 0.9641,
+    "val_loss": 0.31565,
+    "per_symbol": {
+      "0": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "1": {
+        "n": 57,
+        "correct": 57,
+        "recall": 1.0
+      },
+      "2": {
+        "n": 84,
+        "correct": 79,
+        "recall": 0.9405
+      },
+      "3": {
+        "n": 4,
+        "correct": 4,
+        "recall": 1.0
+      },
+      "4": {
+        "n": 72,
+        "correct": 72,
+        "recall": 1.0
+      },
+      "5": {
+        "n": 43,
+        "correct": 43,
+        "recall": 1.0
+      },
+      "6": {
+        "n": 49,
+        "correct": 47,
+        "recall": 0.9592
+      },
+      "7": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "8": {
+        "n": 4,
+        "correct": 4,
+        "recall": 1.0
+      },
+      "9": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "skip": {
+        "n": 53,
+        "correct": 48,
+        "recall": 0.9057
+      },
+      "reverse": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "draw2": {
+        "n": 3,
+        "correct": 3,
+        "recall": 1.0
+      },
+      "wild": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "wild4": {
+        "n": 7,
+        "correct": 7,
+        "recall": 1.0
+      },
+      "UNKNOWN": {
+        "n": 10,
+        "correct": 8,
+        "recall": 0.8
+      }
+    }
+  },
+  {
+    "epoch": 17,
+    "train_loss": 0.44545,
+    "train_acc": 0.9651,
+    "n": 386,
+    "symbol_accuracy": 0.9715,
+    "macro_recall_present": 0.9674,
+    "val_loss": 0.26067,
+    "per_symbol": {
+      "0": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "1": {
+        "n": 57,
+        "correct": 57,
+        "recall": 1.0
+      },
+      "2": {
+        "n": 84,
+        "correct": 82,
+        "recall": 0.9762
+      },
+      "3": {
+        "n": 4,
+        "correct": 4,
+        "recall": 1.0
+      },
+      "4": {
+        "n": 72,
+        "correct": 72,
+        "recall": 1.0
+      },
+      "5": {
+        "n": 43,
+        "correct": 43,
+        "recall": 1.0
+      },
+      "6": {
+        "n": 49,
+        "correct": 47,
+        "recall": 0.9592
+      },
+      "7": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "8": {
+        "n": 4,
+        "correct": 4,
+        "recall": 1.0
+      },
+      "9": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "skip": {
+        "n": 53,
+        "correct": 48,
+        "recall": 0.9057
+      },
+      "reverse": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "draw2": {
+        "n": 3,
+        "correct": 3,
+        "recall": 1.0
+      },
+      "wild": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "wild4": {
+        "n": 7,
+        "correct": 7,
+        "recall": 1.0
+      },
+      "UNKNOWN": {
+        "n": 10,
+        "correct": 8,
+        "recall": 0.8
+      }
+    }
+  },
+  {
+    "epoch": 18,
+    "train_loss": 0.42804,
+    "train_acc": 0.9698,
+    "n": 386,
+    "symbol_accuracy": 0.9741,
+    "macro_recall_present": 0.9684,
+    "val_loss": 0.22107,
+    "per_symbol": {
+      "0": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "1": {
+        "n": 57,
+        "correct": 57,
+        "recall": 1.0
+      },
+      "2": {
+        "n": 84,
+        "correct": 83,
+        "recall": 0.9881
+      },
+      "3": {
+        "n": 4,
+        "correct": 4,
+        "recall": 1.0
+      },
+      "4": {
+        "n": 72,
+        "correct": 72,
+        "recall": 1.0
+      },
+      "5": {
+        "n": 43,
+        "correct": 43,
+        "recall": 1.0
+      },
+      "6": {
+        "n": 49,
+        "correct": 47,
+        "recall": 0.9592
+      },
+      "7": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "8": {
+        "n": 4,
+        "correct": 4,
+        "recall": 1.0
+      },
+      "9": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "skip": {
+        "n": 53,
+        "correct": 48,
+        "recall": 0.9057
+      },
+      "reverse": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "draw2": {
+        "n": 3,
+        "correct": 3,
+        "recall": 1.0
+      },
+      "wild": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "wild4": {
+        "n": 7,
+        "correct": 7,
+        "recall": 1.0
+      },
+      "UNKNOWN": {
+        "n": 10,
+        "correct": 8,
+        "recall": 0.8
+      }
+    }
+  },
+  {
+    "epoch": 19,
+    "train_loss": 0.45045,
+    "train_acc": 0.962,
+    "n": 386,
+    "symbol_accuracy": 0.9715,
+    "macro_recall_present": 0.9674,
+    "val_loss": 0.22699,
+    "per_symbol": {
+      "0": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "1": {
+        "n": 57,
+        "correct": 57,
+        "recall": 1.0
+      },
+      "2": {
+        "n": 84,
+        "correct": 82,
+        "recall": 0.9762
+      },
+      "3": {
+        "n": 4,
+        "correct": 4,
+        "recall": 1.0
+      },
+      "4": {
+        "n": 72,
+        "correct": 72,
+        "recall": 1.0
+      },
+      "5": {
+        "n": 43,
+        "correct": 43,
+        "recall": 1.0
+      },
+      "6": {
+        "n": 49,
+        "correct": 47,
+        "recall": 0.9592
+      },
+      "7": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "8": {
+        "n": 4,
+        "correct": 4,
+        "recall": 1.0
+      },
+      "9": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "skip": {
+        "n": 53,
+        "correct": 48,
+        "recall": 0.9057
+      },
+      "reverse": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "draw2": {
+        "n": 3,
+        "correct": 3,
+        "recall": 1.0
+      },
+      "wild": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "wild4": {
+        "n": 7,
+        "correct": 7,
+        "recall": 1.0
+      },
+      "UNKNOWN": {
+        "n": 10,
+        "correct": 8,
+        "recall": 0.8
+      }
+    }
+  },
+  {
+    "epoch": 20,
+    "train_loss": 0.44534,
+    "train_acc": 0.9605,
+    "n": 386,
+    "symbol_accuracy": 0.9715,
+    "macro_recall_present": 0.9674,
+    "val_loss": 0.23998,
+    "per_symbol": {
+      "0": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "1": {
+        "n": 57,
+        "correct": 57,
+        "recall": 1.0
+      },
+      "2": {
+        "n": 84,
+        "correct": 82,
+        "recall": 0.9762
+      },
+      "3": {
+        "n": 4,
+        "correct": 4,
+        "recall": 1.0
+      },
+      "4": {
+        "n": 72,
+        "correct": 72,
+        "recall": 1.0
+      },
+      "5": {
+        "n": 43,
+        "correct": 43,
+        "recall": 1.0
+      },
+      "6": {
+        "n": 49,
+        "correct": 47,
+        "recall": 0.9592
+      },
+      "7": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "8": {
+        "n": 4,
+        "correct": 4,
+        "recall": 1.0
+      },
+      "9": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "skip": {
+        "n": 53,
+        "correct": 48,
+        "recall": 0.9057
+      },
+      "reverse": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "draw2": {
+        "n": 3,
+        "correct": 3,
+        "recall": 1.0
+      },
+      "wild": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "wild4": {
+        "n": 7,
+        "correct": 7,
+        "recall": 1.0
+      },
+      "UNKNOWN": {
+        "n": 10,
+        "correct": 8,
+        "recall": 0.8
+      }
+    }
+  },
+  {
+    "epoch": 21,
+    "train_loss": 0.43477,
+    "train_acc": 0.9643,
+    "n": 386,
+    "symbol_accuracy": 0.9715,
+    "macro_recall_present": 0.9674,
+    "val_loss": 0.2201,
+    "per_symbol": {
+      "0": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "1": {
+        "n": 57,
+        "correct": 57,
+        "recall": 1.0
+      },
+      "2": {
+        "n": 84,
+        "correct": 82,
+        "recall": 0.9762
+      },
+      "3": {
+        "n": 4,
+        "correct": 4,
+        "recall": 1.0
+      },
+      "4": {
+        "n": 72,
+        "correct": 72,
+        "recall": 1.0
+      },
+      "5": {
+        "n": 43,
+        "correct": 43,
+        "recall": 1.0
+      },
+      "6": {
+        "n": 49,
+        "correct": 47,
+        "recall": 0.9592
+      },
+      "7": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "8": {
+        "n": 4,
+        "correct": 4,
+        "recall": 1.0
+      },
+      "9": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "skip": {
+        "n": 53,
+        "correct": 48,
+        "recall": 0.9057
+      },
+      "reverse": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "draw2": {
+        "n": 3,
+        "correct": 3,
+        "recall": 1.0
+      },
+      "wild": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "wild4": {
+        "n": 7,
+        "correct": 7,
+        "recall": 1.0
+      },
+      "UNKNOWN": {
+        "n": 10,
+        "correct": 8,
+        "recall": 0.8
+      }
+    }
+  },
+  {
+    "epoch": 22,
+    "train_loss": 0.4194,
+    "train_acc": 0.9721,
+    "n": 386,
+    "symbol_accuracy": 0.9715,
+    "macro_recall_present": 0.9674,
+    "val_loss": 0.20561,
+    "per_symbol": {
+      "0": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "1": {
+        "n": 57,
+        "correct": 57,
+        "recall": 1.0
+      },
+      "2": {
+        "n": 84,
+        "correct": 82,
+        "recall": 0.9762
+      },
+      "3": {
+        "n": 4,
+        "correct": 4,
+        "recall": 1.0
+      },
+      "4": {
+        "n": 72,
+        "correct": 72,
+        "recall": 1.0
+      },
+      "5": {
+        "n": 43,
+        "correct": 43,
+        "recall": 1.0
+      },
+      "6": {
+        "n": 49,
+        "correct": 47,
+        "recall": 0.9592
+      },
+      "7": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "8": {
+        "n": 4,
+        "correct": 4,
+        "recall": 1.0
+      },
+      "9": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "skip": {
+        "n": 53,
+        "correct": 48,
+        "recall": 0.9057
+      },
+      "reverse": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "draw2": {
+        "n": 3,
+        "correct": 3,
+        "recall": 1.0
+      },
+      "wild": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "wild4": {
+        "n": 7,
+        "correct": 7,
+        "recall": 1.0
+      },
+      "UNKNOWN": {
+        "n": 10,
+        "correct": 8,
+        "recall": 0.8
+      }
+    }
+  },
+  {
+    "epoch": 23,
+    "train_loss": 0.40875,
+    "train_acc": 0.9752,
+    "n": 386,
+    "symbol_accuracy": 0.9715,
+    "macro_recall_present": 0.9674,
+    "val_loss": 0.20138,
+    "per_symbol": {
+      "0": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "1": {
+        "n": 57,
+        "correct": 57,
+        "recall": 1.0
+      },
+      "2": {
+        "n": 84,
+        "correct": 82,
+        "recall": 0.9762
+      },
+      "3": {
+        "n": 4,
+        "correct": 4,
+        "recall": 1.0
+      },
+      "4": {
+        "n": 72,
+        "correct": 72,
+        "recall": 1.0
+      },
+      "5": {
+        "n": 43,
+        "correct": 43,
+        "recall": 1.0
+      },
+      "6": {
+        "n": 49,
+        "correct": 47,
+        "recall": 0.9592
+      },
+      "7": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "8": {
+        "n": 4,
+        "correct": 4,
+        "recall": 1.0
+      },
+      "9": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "skip": {
+        "n": 53,
+        "correct": 48,
+        "recall": 0.9057
+      },
+      "reverse": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "draw2": {
+        "n": 3,
+        "correct": 3,
+        "recall": 1.0
+      },
+      "wild": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "wild4": {
+        "n": 7,
+        "correct": 7,
+        "recall": 1.0
+      },
+      "UNKNOWN": {
+        "n": 10,
+        "correct": 8,
+        "recall": 0.8
+      }
+    }
+  },
+  {
+    "epoch": 24,
+    "train_loss": 0.44404,
+    "train_acc": 0.962,
+    "n": 386,
+    "symbol_accuracy": 0.9715,
+    "macro_recall_present": 0.9674,
+    "val_loss": 0.19381,
+    "per_symbol": {
+      "0": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "1": {
+        "n": 57,
+        "correct": 57,
+        "recall": 1.0
+      },
+      "2": {
+        "n": 84,
+        "correct": 82,
+        "recall": 0.9762
+      },
+      "3": {
+        "n": 4,
+        "correct": 4,
+        "recall": 1.0
+      },
+      "4": {
+        "n": 72,
+        "correct": 72,
+        "recall": 1.0
+      },
+      "5": {
+        "n": 43,
+        "correct": 43,
+        "recall": 1.0
+      },
+      "6": {
+        "n": 49,
+        "correct": 47,
+        "recall": 0.9592
+      },
+      "7": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "8": {
+        "n": 4,
+        "correct": 4,
+        "recall": 1.0
+      },
+      "9": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "skip": {
+        "n": 53,
+        "correct": 48,
+        "recall": 0.9057
+      },
+      "reverse": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "draw2": {
+        "n": 3,
+        "correct": 3,
+        "recall": 1.0
+      },
+      "wild": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "wild4": {
+        "n": 7,
+        "correct": 7,
+        "recall": 1.0
+      },
+      "UNKNOWN": {
+        "n": 10,
+        "correct": 8,
+        "recall": 0.8
+      }
+    }
+  },
+  {
+    "epoch": 25,
+    "train_loss": 0.4204,
+    "train_acc": 0.9705,
+    "n": 386,
+    "symbol_accuracy": 0.9715,
+    "macro_recall_present": 0.9674,
+    "val_loss": 0.19103,
+    "per_symbol": {
+      "0": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "1": {
+        "n": 57,
+        "correct": 57,
+        "recall": 1.0
+      },
+      "2": {
+        "n": 84,
+        "correct": 82,
+        "recall": 0.9762
+      },
+      "3": {
+        "n": 4,
+        "correct": 4,
+        "recall": 1.0
+      },
+      "4": {
+        "n": 72,
+        "correct": 72,
+        "recall": 1.0
+      },
+      "5": {
+        "n": 43,
+        "correct": 43,
+        "recall": 1.0
+      },
+      "6": {
+        "n": 49,
+        "correct": 47,
+        "recall": 0.9592
+      },
+      "7": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "8": {
+        "n": 4,
+        "correct": 4,
+        "recall": 1.0
+      },
+      "9": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "skip": {
+        "n": 53,
+        "correct": 48,
+        "recall": 0.9057
+      },
+      "reverse": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "draw2": {
+        "n": 3,
+        "correct": 3,
+        "recall": 1.0
+      },
+      "wild": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "wild4": {
+        "n": 7,
+        "correct": 7,
+        "recall": 1.0
+      },
+      "UNKNOWN": {
+        "n": 10,
+        "correct": 8,
+        "recall": 0.8
+      }
+    }
+  },
+  {
+    "epoch": 26,
+    "train_loss": 0.4185,
+    "train_acc": 0.9713,
+    "n": 386,
+    "symbol_accuracy": 0.9715,
+    "macro_recall_present": 0.9674,
+    "val_loss": 0.18688,
+    "per_symbol": {
+      "0": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "1": {
+        "n": 57,
+        "correct": 57,
+        "recall": 1.0
+      },
+      "2": {
+        "n": 84,
+        "correct": 82,
+        "recall": 0.9762
+      },
+      "3": {
+        "n": 4,
+        "correct": 4,
+        "recall": 1.0
+      },
+      "4": {
+        "n": 72,
+        "correct": 72,
+        "recall": 1.0
+      },
+      "5": {
+        "n": 43,
+        "correct": 43,
+        "recall": 1.0
+      },
+      "6": {
+        "n": 49,
+        "correct": 47,
+        "recall": 0.9592
+      },
+      "7": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "8": {
+        "n": 4,
+        "correct": 4,
+        "recall": 1.0
+      },
+      "9": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "skip": {
+        "n": 53,
+        "correct": 48,
+        "recall": 0.9057
+      },
+      "reverse": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "draw2": {
+        "n": 3,
+        "correct": 3,
+        "recall": 1.0
+      },
+      "wild": {
+        "n": 0,
+        "correct": 0,
+        "recall": null
+      },
+      "wild4": {
+        "n": 7,
+        "correct": 7,
+        "recall": 1.0
+      },
+      "UNKNOWN": {
+        "n": 10,
+        "correct": 8,
+        "recall": 0.8
+      }
+    }
+  }
+]

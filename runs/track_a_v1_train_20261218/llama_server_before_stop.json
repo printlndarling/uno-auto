@@ -1,0 +1,7 @@
+{
+  "recorded_at": "2026-12-19T01:11:47+08:00",
+  "pid": 230182,
+  "cwd": "/home/darling/projects/uno-auto",
+  "cmdline": "/home/darling/projects/uno-auto/build/bin/llama-server -m /home/darling/projects/uno-auto/models/Qwen3VL-4B-Instruct-Q4_K_M.gguf --mmproj /home/darling/projects/uno-auto/models/mmproj-Qwen3VL-4B-Instruct-F16.gguf --alias qwen3-vl-4b-instruct-q4_k_m --host 127.0.0.1 --port 8080 -ngl 99 -c 4096 -t 8 -np 1 -lv 4 --cache-ram 0",
+  "note": "Stopped with SIGTERM per user approval on 2026-12-19 for Track A v1 training GPU release; do not restart automatically."
+}

@@ -22,10 +22,12 @@ data/overlays/
 data/captures_track_a_v1/
 data/screenshots/
 
-# Runtime logs and artifacts: keep only Markdown reports
+# Runtime logs and artifacts: keep Markdown reports and trained model weights
 runs/**
 !runs/**/
 !runs/**/*.md
+!runs/**/*.pt
+!runs/**/*.onnx
 
 # OS / editor
 .DS_Store
